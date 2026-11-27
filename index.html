@@ -1,0 +1,1771 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ficha de D&amp;D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: o desenho original em uma grade de 350 x 600, escalada para a tela. Visual escuro único. */
+:root{--bg:#14100C;--fg:#fff;--dados:#31355c;--notas:#38232f;--prof:#f0c75e;color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:Carlito,Calibri,"Segoe UI",sans-serif;font-weight:700;overflow:hidden}
+.wrap{box-sizing:border-box;height:100%;padding-block:4px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.fit{height:100%;container-type:size;display:grid;place-items:center}
+.sheet{--u:min(100cqw / 350,100cqh / 600);position:relative;width:calc(350*var(--u));height:calc(600*var(--u))}
+.a{position:absolute;box-sizing:border-box;left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u))}
+.b{border:calc(1.2*var(--u)) solid var(--fg)}
+.c{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.05}
+button,input{font:inherit;color:inherit;background:transparent;margin:0;padding:0;border-radius:0}
+button{border:0;cursor:pointer;touch-action:manipulation}
+input{border:0;min-width:0;text-align:center;width:100%}
+input::placeholder{color:var(--fg);opacity:.35}
+:focus-visible{outline:none}
+button.b{border:calc(1.2*var(--u)) solid var(--fg)}
+.tab{font-size:calc(17*var(--u));border:calc(2*var(--u)) solid var(--fg)!important}
+#tDados{border-width:calc(2.8*var(--u))!important}
+#tDados{background:var(--dados)}#tNotas{background:var(--notas)}
+#imagem{font-size:calc(26*var(--u));font-weight:400;overflow:hidden}
+#imagem img{width:100%;height:100%;object-fit:cover}
+.campo{display:flex;align-items:center;font-size:calc(12.5*var(--u));font-weight:400}
+.campo input{text-align:left;height:100%;padding:0 calc(2*var(--u));flex:1}
+.campo input::placeholder{opacity:.45;font-weight:700}
+.q{flex:none;width:calc(24*var(--u));height:100%;display:grid;place-items:center}
+.q span{display:grid;place-items:center;width:calc(11*var(--u));height:calc(11*var(--u));border:1px solid var(--fg);border-radius:50%;font-size:calc(9*var(--u));line-height:1}
+.t{font-size:calc(17*var(--u))}
+.v{font-size:calc(17*var(--u));line-height:1;height:calc(19*var(--u))}
+.s{font-size:calc(11.5*var(--u))}
+.cell{font-size:calc(22*var(--u))}
+.cell input{height:100%}
+.skills{border:calc(2.2*var(--u)) solid var(--fg);border-radius:calc(10*var(--u))}
+.sk{display:flex;align-items:center;gap:calc(3*var(--u));font-size:calc(10*var(--u));text-align:left;white-space:nowrap;line-height:1}
+.sk i{width:calc(4*var(--u));height:calc(4*var(--u));border-radius:50%;flex:none}
+.sk em{font-style:normal;width:calc(27*var(--u));flex:none}
+.sk[aria-pressed=true]{color:var(--prof)}
+.sk[aria-pressed=true] i{background:var(--prof)}
+div.sk{cursor:default}
+dialog{box-sizing:border-box;width:min(340px,calc(100% - 32px));height:45%;background:var(--bg);color:var(--fg);border:2px solid var(--fg);border-radius:12px;padding:16px}
+dialog::backdrop{background:rgb(0 0 0/.7)}
+dialog h2{margin:0;font-size:20px;text-align:center;outline:0}
+#textoDV{font-weight:400;font-size:15px;line-height:1.3}
+#textoDV p{margin:8px 0 0}
+ .grade,.opcoes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.grade{margin-top:14px}.opcoes.duas{grid-template-columns:1fr 1fr}
+.grade button,.opcoes span{box-sizing:border-box;display:grid;place-items:center;min-height:40px;border:1.5px solid var(--fg);border-radius:4px;font-size:17px}
+.grade button[aria-pressed=true],.opcoes input:checked+span{background:var(--dados);border-width:3px}
+fieldset{border:0;margin:14px 0 0;padding:0;min-width:0}legend{padding:0 0 6px;font-size:16px}
+.opcoes label{position:relative;cursor:pointer}.opcoes input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opcoes input:focus-visible+span{outline:none}
+.qtdw{display:flex;flex-direction:column;align-items:center;margin-top:14px}
+.qtd{display:flex;align-items:center;justify-content:center;gap:14px}
+.qtd button{box-sizing:border-box;display:grid;place-items:center;width:44px;height:44px;border:1.5px solid var(--fg);border-radius:4px;font-size:24px;line-height:1}
+.qtd button:disabled{opacity:.35;cursor:default}
+.qtd span{min-width:52px;text-align:center;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+.qtdw i{display:block;width:190px;border-top:1.5px solid var(--fg);margin-top:8px}
+.res{text-align:center;margin-top:14px;border-top:1.5px solid var(--fg);padding-top:8px}
+#total{display:block;font-size:52px;line-height:1.1;font-variant-numeric:tabular-nums}.res p{margin:2px 0 0;font-size:15px;white-space:pre-wrap}
+dialog.dv{height:fit-content;max-height:calc(100% - 32px)}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:17px}
+td{border:1px solid var(--fg);padding:3px 10px}
+td+td{text-align:center;width:72px}
+</style>
+<div id="lista" hidden><div><div class="barra"><button id="importar">Importar</button><button id="criar">Criar</button></div><input type="file" id="arqImp" accept=".json,application/json,text/plain" hidden>
+<dialog id="troca" class="dv" aria-labelledby="trTit"><h2 id="trTit"></h2>
+<button class="op" id="trBaixar">Baixar arquivo</button><button class="op" id="trCopiar">Copiar código</button>
+<label id="trImgL"><input type="checkbox" id="trImg"> Incluir a imagem (tamanho original, código bem maior)</label>
+<button class="op" id="trArq">Escolher arquivo</button>
+<textarea id="trCod" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Cole aqui o código da ficha"></textarea>
+<button class="op" id="trColar">Importar código</button>
+<p id="trMsg" aria-live="polite"></p><button class="op" id="trFechar">Fechar</button></dialog><div id="cards"></div></div></div>
+<div class="wrap"><div class="fit"><main class="sheet" id="sheet">
+<button class="a b tab" id="tDados" aria-haspopup="dialog" style="--x:214;--y:3;--w:56;--h:32">Dados</button>
+<button class="a b tab" id="tNotas" aria-haspopup="dialog" style="--x:283;--y:3;--w:63;--h:32">Notas</button>
+<button class="a b tab" id="voltar" style="--x:152;--y:3;--w:56;--h:32">Lista</button><div class="dados">
+<button class="a b c" id="imagem" style="--x:17;--y:17;--w:131;--h:134">Imagem</button><input type="file" id="arquivo" accept="image/*" hidden>
+<div class="a b campo" style="--x:152;--y:53;--w:186;--h:15;"><input id="nome" data-k="nome" placeholder="Nome" aria-label="Nome" autocomplete="off"></div>
+<div class="a b campo" style="--x:152;--y:72;--w:186;--h:15;"><input id="classe" data-k="classe" placeholder="Classe" aria-label="Classe" autocomplete="off"></div>
+<div class="a b campo" style="--x:152;--y:91;--w:186;--h:15;"><input id="raca" data-k="raca" placeholder="Raça" aria-label="Raça" autocomplete="off"><button class="q" data-info="Raça" aria-label="Sobre Raça"><span>?</span></button></div>
+<div class="a b campo" style="--x:152;--y:110;--w:186;--h:15;"><input id="talento" data-k="talento" placeholder="Talento" aria-label="Talento" autocomplete="off"><button class="q" data-info="Talento" aria-label="Sobre Talento"><span>?</span></button></div>
+<div class="a b campo" style="--x:152;--y:129;--w:186;--h:15;"><input id="antecedente" data-k="antecedente" placeholder="Antecedente" aria-label="Antecedente" autocomplete="off"><button class="q" data-info="Antecedente" aria-label="Sobre Antecedente"><span>?</span></button></div>
+<svg class="a" style="--x:153;--y:148;--w:48;--h:54" viewBox="0 0 48 54" aria-hidden="true"><path d="M24 2 46 14.5V39.500L24 52 2 39.500V14.500Z M10 30H38" fill="none" stroke="#fff" stroke-width="2"/></svg>
+<input class="a" id="nv" data-k="nv" data-min="1" data-max="20" inputmode="numeric" aria-label="Nível" style="--x:162;--y:156;--w:30;--h:21;font-size:calc(21*var(--u))">
+<label class="a c s" for="nv" style="--x:162;--y:179;--w:30;--h:13">NV</label>
+<label class="a b c s" for="pvtemp" style="--x:7;--y:176;--w:70;--h:20">Pv temp</label><input class="a v" id="pvtemp" data-k="pvtemp" data-min="0" data-max="999" inputmode="numeric" aria-label="PV temporários" placeholder="–" style="--x:7;--y:198;--w:70;--h:19">
+<div class="a b c s" style="--x:270;--y:175;--w:70;--h:21">Proficiência</div><output class="a c v" id="prof" style="--x:270;--y:198;--w:70;--h:19"></output>
+<label class="a b c t" style="--x:130;--y:204;--w:96;--h:49">PV<input class="v" id="pv" data-k="pv" data-min="0" data-max="999" inputmode="numeric" placeholder="–"></label>
+<label class="a b c t" style="--x:130;--y:252;--w:96;--h:49">AC<input class="v" id="ac" inputmode="numeric" aria-label="Classe de armadura"></label>
+<div class="a b c" style="--x:35;--y:229;--w:96;--h:49"><span style="font-size:calc(14*var(--u))">INICIATIVA</span><output class="v" id="ini"></output></div>
+<label class="a b c" style="--x:225;--y:228;--w:96;--h:49"><span style="font-size:calc(14*var(--u))">deslocamento</span><input class="v" id="desl" data-k="desl" placeholder="–" autocomplete="off"></label>
+<label class="a b c cell" for="FOR" style="--x:5;--y:313.0;--w:51;--h:34.7">FOR</label>
+<div class="a b c cell" style="--x:55;--y:313.0;--w:52;--h:34.7"><input id="FOR" data-k="FOR" data-min="1" data-max="30" inputmode="numeric"></div>
+<output class="a b c cell" id="mFOR" aria-label="Modificador FOR" style="--x:106;--y:313.0;--w:61;--h:34.7"></output>
+<label class="a b c cell" for="INT" style="--x:5;--y:346.5;--w:51;--h:34.7">INT</label>
+<div class="a b c cell" style="--x:55;--y:346.5;--w:52;--h:34.7"><input id="INT" data-k="INT" data-min="1" data-max="30" inputmode="numeric"></div>
+<output class="a b c cell" id="mINT" aria-label="Modificador INT" style="--x:106;--y:346.5;--w:61;--h:34.7"></output>
+<label class="a b c cell" for="SAB" style="--x:5;--y:380.0;--w:51;--h:34.7">SAB</label>
+<div class="a b c cell" style="--x:55;--y:380.0;--w:52;--h:34.7"><input id="SAB" data-k="SAB" data-min="1" data-max="30" inputmode="numeric"></div>
+<output class="a b c cell" id="mSAB" aria-label="Modificador SAB" style="--x:106;--y:380.0;--w:61;--h:34.7"></output>
+<label class="a b c cell" for="CAR" style="--x:5;--y:413.5;--w:51;--h:34.7">CAR</label>
+<div class="a b c cell" style="--x:55;--y:413.5;--w:52;--h:34.7"><input id="CAR" data-k="CAR" data-min="1" data-max="30" inputmode="numeric"></div>
+<output class="a b c cell" id="mCAR" aria-label="Modificador CAR" style="--x:106;--y:413.5;--w:61;--h:34.7"></output>
+<label class="a b c cell" for="AGI" style="--x:5;--y:447.0;--w:51;--h:34.7">AGI</label>
+<div class="a b c cell" style="--x:55;--y:447.0;--w:52;--h:34.7"><input id="AGI" data-k="AGI" data-min="1" data-max="30" inputmode="numeric"></div>
+<output class="a b c cell" id="mAGI" aria-label="Modificador AGI" style="--x:106;--y:447.0;--w:61;--h:34.7"></output>
+<label class="a b c cell" for="CON" style="--x:5;--y:480.5;--w:51;--h:34.7">CON</label>
+<div class="a b c cell" style="--x:55;--y:480.5;--w:52;--h:34.7"><input id="CON" data-k="CON" data-min="1" data-max="30" inputmode="numeric"></div>
+<output class="a b c cell" id="mCON" aria-label="Modificador CON" style="--x:106;--y:480.5;--w:61;--h:34.7"></output>
+<div class="a" style="--x:4;--y:312;--w:164;--h:204;border:calc(1.6*var(--u)) solid var(--fg);pointer-events:none"></div>
+<div class="a skills" style="--x:170;--y:311;--w:169;--h:257"></div>
+<button class="a sk" aria-pressed="false" data-a="FOR" data-n="Atletismo" style="--x:173;--y:315.0;--w:162;--h:13.1"><i></i><em>FOR</em><span>Atletismo</span><b></b></button>
+<button class="a sk" aria-pressed="false" data-a="AGI" data-n="Acrobacia" style="--x:173;--y:328.1;--w:162;--h:13.1"><i></i><em>AGI</em><span>Acrobacia</span><b></b></button>
+<button class="a sk" aria-pressed="false" data-a="AGI" data-n="Furtividade" style="--x:173;--y:341.2;--w:162;--h:13.1"><i></i><em>AGI</em><span>Furtividade</span><b></b></button>
+<button class="a sk" aria-pressed="false" data-a="AGI" data-n="Prestidigitação" style="--x:173;--y:354.3;--w:162;--h:13.1"><i></i><em>AGI</em><span>Prestidigitação</span><b></b></button>
+<div class="a sk" data-a="CON" data-n="Constituição" style="--x:173;--y:367.4;--w:162;--h:13.1"><i></i><em>CON</em><span>Constituição</span><b></b></div>
+<button class="a sk" aria-pressed="false" data-a="INT" data-n="Arcanismo" style="--x:173;--y:380.5;--w:162;--h:13.1"><i></i><em>INT</em><span>Arcanismo</span><b></b></button>
+<button class="a sk" aria-pressed="false" data-a="INT" data-n="História" style="--x:173;--y:393.6;--w:162;--h:13.1"><i></i><em>INT</em><span>História</span><b></b></button>
+<button class="a sk" aria-pressed="false" data-a="INT" data-n="Investigação" style="--x:173;--y:406.7;--w:162;--h:13.1"><i></i><em>INT</em><span>Investigação</span><b></b></button>
+<button class="a sk" aria-pressed="false" data-a="INT" data-n="Natureza" style="--x:173;--y:419.8;--w:162;--h:13.1"><i></i><em>INT</em><span>Natureza</span><b></b></button>
+<button class="a sk" aria-pressed="false" data-a="INT" data-n="Religião" style="--x:173;--y:432.9;--w:162;--h:13.1"><i></i><em>INT</em><span>Religião</span><b></b></button>
+<button class="a sk" aria-pressed="false" data-a="SAB" data-n="Adestrar animais" style="--x:173;--y:446.0;--w:162;--h:13.1"><i></i><em>SAB</em><span>Adestrar animais</span><b></b></button>
+<button class="a sk" aria-pressed="false" data-a="SAB" data-n="Intuição" style="--x:173;--y:459.1;--w:162;--h:13.1"><i></i><em>SAB</em><span>Intuição</span><b></b></button>
+<button class="a sk" aria-pressed="false" data-a="SAB" data-n="Medicina" style="--x:173;--y:472.2;--w:162;--h:13.1"><i></i><em>SAB</em><span>Medicina</span><b></b></button>
+<button class="a sk" aria-pressed="false" data-a="SAB" data-n="Percepção" style="--x:173;--y:485.29999999999995;--w:162;--h:13.1"><i></i><em>SAB</em><span>Percepção</span><b></b></button>
+<button class="a sk" aria-pressed="false" data-a="SAB" data-n="Sobrevivência" style="--x:173;--y:498.4;--w:162;--h:13.1"><i></i><em>SAB</em><span>Sobrevivência</span><b></b></button>
+<button class="a sk" aria-pressed="false" data-a="CAR" data-n="Atuação" style="--x:173;--y:511.5;--w:162;--h:13.1"><i></i><em>CAR</em><span>Atuação</span><b></b></button>
+<button class="a sk" aria-pressed="false" data-a="CAR" data-n="Enganação" style="--x:173;--y:524.6;--w:162;--h:13.1"><i></i><em>CAR</em><span>Enganação</span><b></b></button>
+<button class="a sk" aria-pressed="false" data-a="CAR" data-n="Intimidação" style="--x:173;--y:537.7;--w:162;--h:13.1"><i></i><em>CAR</em><span>Intimidação</span><b></b></button>
+<button class="a sk" aria-pressed="false" data-a="CAR" data-n="Persuasão" style="--x:173;--y:550.8;--w:162;--h:13.1"><i></i><em>CAR</em><span>Persuasão</span><b></b></button>
+<button class="a b c s" data-info="Dado de vida (DV)" style="--x:3;--y:555;--w:81;--h:40">Dado de vida<br>(DV)</button>
+<button class="a b c s" id="btnClasses" style="--x:87;--y:555;--w:79;--h:40">Informações<br>De<br>Classe</button>
+</div></main></div></div>
+<dialog id="rolador" class="dv" aria-labelledby="tituloR"><h2 id="tituloR" tabindex="-1" autofocus>Dados</h2>
+<div class="qtdw"><div class="qtd" role="group" aria-label="Quantidade de dados"><button type="button" id="qMenos" aria-label="Menos um dado" disabled>−</button><span id="qtd" aria-live="polite">1</span><button type="button" id="qMais" aria-label="Mais um dado">+</button></div><i></i></div>
+<div class="grade"><button type="button" data-dado="4" aria-pressed="false">d4</button><button type="button" data-dado="6" aria-pressed="false">d6</button><button type="button" data-dado="8" aria-pressed="false">d8</button><button type="button" data-dado="10" aria-pressed="false">d10</button><button type="button" data-dado="12" aria-pressed="false">d12</button><button type="button" data-dado="20" aria-pressed="false">d20</button><button type="button" data-dado="100" aria-pressed="false">d100</button></div>
+<fieldset><legend>Somar proficiência?</legend><div class="opcoes duas"><label><input type="radio" name="usaProf" value="sim" ><span>Sim</span></label><label><input type="radio" name="usaProf" value="nao" checked><span>Não</span></label></div></fieldset>
+<fieldset><legend>Somar atributo</legend><div class="opcoes"><label><input type="radio" name="atr" value="" checked><span>Nenhum</span></label><label><input type="radio" name="atr" value="FOR" ><span>FOR</span></label><label><input type="radio" name="atr" value="INT" ><span>INT</span></label><label><input type="radio" name="atr" value="SAB" ><span>SAB</span></label><label><input type="radio" name="atr" value="CAR" ><span>CAR</span></label><label><input type="radio" name="atr" value="AGI" ><span>AGI</span></label><label><input type="radio" name="atr" value="CON" ><span>CON</span></label></div></fieldset>
+<div class="res" aria-live="polite"><output id="total"></output><p id="conta"></p></div></dialog>
+<dialog id="painel" aria-labelledby="titulo"><h2 id="titulo" tabindex="-1" autofocus></h2><div id="textoDV" hidden><p><b>Hit Die</b> é o dado de vida da sua classe. Você ganha 1 por nível.</p><p>Cada classe tem seu dado. No <b>descanso curto</b>, role esse dado: o número tirado + modificador de CON é a vida recuperada.</p><p>Ao <b>subir de nível</b>, role o mesmo dado: o número tirado + modificador de CON é adicionado à vida máxima.</p><p><b>PV no nível 1:</b> valor máximo do dado + modificador de CON.</p><p><b>Descanso longo:</b> recupera toda a vida e os dados gastos, sem rolar.</p></div><div id="info"></div><table id="tabelaDV" aria-label="Dado de vida por classe" hidden><tbody><tr><td>Bárbaro</td><td>d12</td></tr><tr><td>Bardo</td><td>d8</td></tr><tr><td>Bruxo</td><td>d8</td></tr><tr><td>Clérigo</td><td>d8</td></tr><tr><td>Druida</td><td>d8</td></tr><tr><td>Feiticeiro</td><td>d6</td></tr><tr><td>Guerreiro</td><td>d10</td></tr><tr><td>Ladino</td><td>d8</td></tr><tr><td>Mago</td><td>d6</td></tr><tr><td>Monge</td><td>d8</td></tr><tr><td>Paladino</td><td>d10</td></tr><tr><td>Patrulheiro</td><td>d10</td></tr></tbody></table></dialog>
+<script>
+const IDX='ficha-dnd-idx',ATUAL='ficha-dnd-atual';
+let fichas=[],atual=null;
+try{fichas=JSON.parse(localStorage.getItem(IDX))||[];const leg=localStorage.getItem('ficha-dnd-v1');
+if(!fichas.length&&leg){fichas=['c0'];localStorage.setItem('ficha-dnd-c0',leg);localStorage.setItem(IDX,JSON.stringify(fichas))}
+atual=localStorage.getItem(ATUAL)}catch(e){}
+if(!fichas.includes(atual))atual=null;
+const CHAVE='ficha-dnd-'+atual;
+let f={nv:1,FOR:10,INT:10,SAB:10,CAR:10,AGI:10,CON:10,pericias:{}};
+try{Object.assign(f,JSON.parse(localStorage.getItem(CHAVE))||{})}catch(e){}
+const $=id=>document.getElementById(id);
+const salvar=()=>{if(!atual)return;try{localStorage.setItem(CHAVE,JSON.stringify(f))}catch(e){}};
+const mod=v=>Math.floor((v-10)/2);
+const bonusProf=n=>2+Math.floor((n-1)/4);
+const sinal=n=>n>0?'+'+n:String(n);
+function calcular(){
+  const p=bonusProf(f.nv||1);
+  for(const k of ['FOR','INT','SAB','CAR','AGI','CON']) $('m'+k).textContent=sinal(mod(f[k]??10));
+  const agi=mod(f.AGI??10);
+  $('prof').textContent='+'+p;
+  $('ini').textContent=sinal(agi);
+  if(document.activeElement!==$('ac')) $('ac').value=f.ac??10+agi;
+  document.querySelectorAll('.sk').forEach(el=>{
+    const on=!!f.pericias[el.dataset.n];
+    if(el.tagName==='BUTTON') el.setAttribute('aria-pressed',on);
+    el.querySelector('b').textContent=sinal(mod(f[el.dataset.a]??10)+(on?p:0));
+  });
+}
+document.querySelectorAll('input[data-k]').forEach(el=>{
+  const k=el.dataset.k, num=el.dataset.min!==undefined;
+  el.value=f[k]??'';
+  el.addEventListener('input',()=>{
+    if(num){
+      el.value=el.value.replace(/\D/g,'').slice(0,3);
+      if(el.value!==''){const n=+el.value; if(n>=+el.dataset.min) f[k]=Math.min(n,+el.dataset.max)}
+      else if(k==='pv'||k==='pvtemp') delete f[k];
+    } else f[k]=el.value;
+    calcular();salvar();
+  });
+  if(num) el.addEventListener('change',()=>{el.value=f[k]??''});
+  if(num) el.addEventListener('focus',()=>el.select());
+});
+// AC: calculada (10 + mod. de AGI); um valor digitado substitui, apagar volta ao automático
+$('ac').addEventListener('input',e=>{const v=e.target.value.replace(/\D/g,'').slice(0,2);e.target.value=v;if(v)f.ac=+v;else delete f.ac;salvar()});
+$('ac').addEventListener('focus',e=>e.target.select());
+$('ac').addEventListener('blur',calcular);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')e.target.blur()});
+document.querySelectorAll('button.sk').forEach(el=>el.addEventListener('click',()=>{f.pericias[el.dataset.n]=!f.pericias[el.dataset.n];calcular();salvar()}));
+const painel=$('painel');
+document.querySelectorAll('[data-info]').forEach(b=>b.addEventListener('click',()=>{$('titulo').textContent=b.dataset.info;const dv=b.dataset.info.startsWith('Dado de vida');$('tabelaDV').hidden=$('textoDV').hidden=!dv;painel.classList.add('dv');const tipo={'Raça':'raca','Talento':'talento','Antecedente':'antecedente','Informações de Classe':'classe','Classe':'classe'}[b.dataset.info];$('info').hidden=!tipo;if(tipo)verInfo(tipo);painel.showModal();painel.scrollTop=0}));
+const fecharFora=d=>d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()});
+fecharFora(painel);fecharFora($('rolador'));
+let rolagem=null;
+const opcao=nome=>document.querySelector(`input[name="${nome}"]:checked`).value;
+function somar(){
+  if(!rolagem){$('total').textContent='–';$('conta').textContent='Toque em um dado para rolar';return}
+  const atr=opcao('atr'), p=opcao('usaProf')==='sim'?bonusProf(f.nv||1):0, m=atr?mod(f[atr]??10):0;
+  const soma=rolagem.valores.reduce((a,b)=>a+b,0),n=rolagem.valores.length;
+  const partes=[`${n>1?n:''}d${rolagem.lados}: ${rolagem.valores.join(' + ')}`];
+  if(atr) partes.push(`${atr} ${sinal(m)}`);
+  if(p) partes.push(`Proficiência +${p}`);
+  $('total').textContent=soma+m+p;
+  $('conta').textContent=partes.join('  |  ');
+}
+function sortear(lados){const a=new Uint32Array(1),lim=Math.floor(4294967296/lados)*lados;do crypto.getRandomValues(a);while(a[0]>=lim);return a[0]%lados+1}
+let qtd=1;const QMAX=20;
+function rolar(lados){
+  rolagem={lados,valores:Array.from({length:qtd},()=>sortear(lados))};
+  document.querySelectorAll('[data-dado]').forEach(o=>o.setAttribute('aria-pressed',+o.dataset.dado===lados));somar();
+}
+function mudarQtd(n){
+  qtd=Math.min(QMAX,Math.max(1,n));$('qtd').textContent=qtd;
+  $('qMenos').disabled=qtd<=1;$('qMais').disabled=qtd>=QMAX;
+  if(rolagem)rolar(rolagem.lados);
+}
+$('qMenos').onclick=()=>mudarQtd(qtd-1);$('qMais').onclick=()=>mudarQtd(qtd+1);
+document.querySelectorAll('[data-dado]').forEach(b=>b.addEventListener('click',()=>rolar(+b.dataset.dado)));
+document.querySelectorAll('#rolador input').forEach(i=>i.addEventListener('change',somar));
+$('tDados').onclick=()=>{somar();$('rolador').showModal()};
+function mostrarImagem(){if(!f.imagem)return;const i=new Image();i.alt='Retrato do personagem';i.src=f.imagem;$('imagem').replaceChildren(i)}
+$('imagem').onclick=()=>$('arquivo').click();
+$('arquivo').onchange=e=>{
+  const file=e.target.files[0];if(!file)return;
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{const s=Math.min(1,600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);f.imagem=c.toDataURL('image/jpeg',.85);URL.revokeObjectURL(url);mostrarImagem();salvar()};
+  img.src=url;
+};
+mostrarImagem();calcular();
+</script>
+<style>
+#obs{--o-bg:#1e1e1e;--o-lado:#262626;--o-texto:#dadada;--o-fraco:#999;--o-linha:#3a3a3a;--o-roxo:#a882ff;
+ box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(100%,520px);max-width:100%;height:100%;height:100dvh;max-height:100%;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);border:0;border-radius:0;background:var(--o-bg);color:var(--o-texto);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:400;overflow:hidden}
+#obs[open]{display:flex;flex-direction:column}
+#obs button{min-width:40px;min-height:40px;display:grid;place-items:center;color:var(--o-fraco)}
+#obs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.o-topo{display:flex;align-items:center;gap:4px;padding:4px 8px;border-bottom:1px solid var(--o-linha)}
+#obs .o-topo input{flex:1;text-align:center;font-weight:600;font-size:16px;color:var(--o-texto)}
+.o-corpo{flex:1;min-height:0;position:relative}
+#oEditor,#oLeitura{box-sizing:border-box;width:100%;height:100%;overflow:auto;padding:16px max(18px,env(safe-area-inset-right,0px)) 40px max(18px,env(safe-area-inset-left,0px))}
+#oEditor{border:0;resize:none;background:transparent;color:inherit;font:16px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;outline:0}
+#oLeitura{font-size:16px;line-height:1.6;overflow-wrap:anywhere}
+#oLeitura h1,#oLeitura h2,#oLeitura h3,#oLeitura h4,#oLeitura h5,#oLeitura h6{margin:.7em 0 .3em;line-height:1.25;color:#fff;text-align:left}
+#oLeitura>:first-child{margin-top:0}
+#oLeitura h1{font-size:1.7em}#oLeitura h2{font-size:1.4em}#oLeitura h3{font-size:1.2em}#oLeitura h4,#oLeitura h5,#oLeitura h6{font-size:1em}
+#oLeitura p{margin:0;min-height:1.6em}
+#oLeitura hr{border:0;border-top:1px solid var(--o-linha);margin:14px 0}
+#oLeitura blockquote{margin:8px 0;padding:2px 0 2px 14px;border-left:3px solid var(--o-roxo)}
+.callout{margin:8px 0;padding:10px 14px;border-radius:6px;background:#2d2640}.callout strong:first-child{display:block;color:var(--o-roxo)}
+#oLeitura code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:#2b2b2b;border-radius:4px;padding:1px 4px}
+#oLeitura pre{background:#2b2b2b;border-radius:6px;padding:10px 12px;overflow-x:auto}#oLeitura pre code{padding:0}
+#oLeitura mark{background:#6b5a14;color:#fff;border-radius:2px}
+#oLeitura a{color:var(--o-roxo);cursor:pointer;text-decoration:underline}
+.tag{color:var(--o-roxo);background:#2d2640;border-radius:12px;padding:1px 8px;font-size:.9em}
+.item{display:flex;gap:8px}.item>i{font-style:normal;color:var(--o-fraco);flex:none;min-width:14px}
+.item input{width:18px;height:18px;margin:4px 0 0;flex:none;accent-color:var(--o-roxo)}.item.feito span{color:var(--o-fraco);text-decoration:line-through}
+.o-tabela{overflow-x:auto;margin:8px 0}#oLeitura table{width:auto;min-width:60%;margin:0;font-size:.95em}
+#oLeitura td,#oLeitura th{border:1px solid var(--o-linha);padding:4px 10px;text-align:left;width:auto}
+.o-lado{position:absolute;inset:0 auto 0 0;width:min(280px,82%);background:var(--o-lado);border-right:1px solid var(--o-linha);display:flex;flex-direction:column;padding:8px;box-sizing:border-box;z-index:2}
+#oLista{flex:1;overflow:auto;display:flex;flex-direction:column;gap:2px}
+#obs #oLista button{display:block;flex:none;text-align:left;padding:8px 10px;border-radius:6px;color:var(--o-texto);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#obs #oLista button[aria-current=true]{background:#3a3150}
+#obs .o-lado>button{justify-content:start;padding:0 10px;border-top:1px solid var(--o-linha)}
+</style>
+<style>
+#obs{--o-bg:#14100C;--o-lado:#2A2018;--o-texto:#fff;--o-fraco:rgba(255,255,255,.7);--o-linha:#fff;--o-roxo:#f0c75e;font-family:Carlito,Calibri,"Segoe UI",sans-serif;width:min(calc(100% - 24px),520px);height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));max-height:calc(100% - 24px);padding:0;border:2px solid #fff;border-radius:12px}
+.o-topo{border-bottom:2px solid #fff;padding:6px 8px}
+#obs .o-topo input{font-weight:700;font-size:20px}
+#obs .o-topo button,#obs .o-barra button,#obs .o-lado>button{border:1.5px solid #fff;border-radius:4px;color:#fff;font-weight:700}
+.o-barra{display:flex;gap:6px;padding:6px 8px;border-bottom:1.5px solid #fff;overflow-x:auto}.o-barra[hidden]{display:none}
+#obs .o-barra button{flex:none;min-width:40px;min-height:38px;font-size:17px}
+#oEditor{font:17px/1.5 Carlito,Calibri,"Segoe UI",sans-serif}
+#oLeitura{font-size:17px}
+.o-rodape{padding:5px 12px;border-top:1.5px solid #fff;font-size:13px;color:var(--o-fraco);text-align:right}
+#oBusca{box-sizing:border-box;width:100%;min-height:38px;border:1.5px solid #fff;border-radius:4px;padding:0 8px;margin-bottom:8px;text-align:left;font-weight:400}
+#obs .o-lado>button{place-items:center start;margin-top:6px;min-height:40px;border-top:1.5px solid #fff;font-size:15px}
+#obs #oLista button[aria-current=true]{background:var(--o-bg);box-shadow:inset 0 0 0 1.5px var(--o-roxo)}
+.callout,.tag{background:#B5A642;color:#14100C}.callout strong:first-child,.tag{color:#14100C}#oLeitura .callout a{color:#14100C}
+#oLeitura code,#oLeitura pre{background:#1d1814}
+#oLeitura hr,#oLeitura td,#oLeitura th{border-color:#fff}
+</style>
+<dialog id="obs" aria-label="Notas">
+<header class="o-topo">
+<button id="oFechar" aria-label="Voltar para a ficha"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button id="oMenu" aria-label="Lista de notas" aria-expanded="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
+<input id="oTitulo" aria-label="Título da nota" autocomplete="off">
+<button id="oModo"></button>
+</header>
+<div class="o-barra" id="oBarra" hidden>
+<button data-a="n" aria-label="Negrito"><b>N</b></button><button data-a="i" aria-label="Itálico"><i>I</i></button><button data-a="r" aria-label="Riscado"><s>R</s></button><button data-a="d" aria-label="Destaque"><mark>D</mark></button><button data-a="h" aria-label="Título">H</button><button data-a="l" aria-label="Lista">•</button><button data-a="t" aria-label="Tarefa">☐</button><button data-a="q" aria-label="Citação">❝</button>
+</div>
+<div class="o-corpo">
+<nav class="o-lado" id="oLado" hidden><input id="oBusca" type="search" placeholder="Buscar nas notas" aria-label="Buscar nas notas" autocomplete="off"><div id="oLista"></div><button id="oNova">+ Nova nota</button><button id="oDup">Duplicar nota</button><button id="oExp">Exportar nota (.md)</button><button id="oApagar">Apagar nota atual</button></nav>
+<textarea id="oEditor" aria-label="Texto da nota em Markdown" placeholder="Escreva em Markdown: # Título, **negrito**, - lista" hidden></textarea>
+<article id="oLeitura" tabindex="0"></article>
+</div>
+<footer class="o-rodape" id="oConta"></footer>
+</dialog>
+<script>
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function emLinha(txt){
+  const guarda=[], g=h=>`\u0000${guarda.push(h)-1}\u0000`;
+  let s=txt.replace(/\u0000/g,'')
+   .replace(/`([^`]+)`/g,(_,c)=>g(`<code>${esc(c)}</code>`))
+   .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,(_,n,a)=>g(`<a data-nota="${esc(n.trim())}" tabindex="0">${esc(a||n)}</a>`))
+   .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,(_,t,u)=>g(`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`));
+  s=esc(s)
+   .replace(/\*\*\*(?=\S)(.*?\S)\*\*\*/g,'<strong><em>$1</em></strong>')
+   .replace(/\*\*(?=\S)(.*?\S)\*\*/g,'<strong>$1</strong>')
+   .replace(/(^|[^\p{L}\p{N}_])__(?=\S)(.*?\S)__(?![\p{L}\p{N}_])/gu,'$1<strong>$2</strong>')
+   .replace(/\*(?=[^\s*])(.*?[^\s*])\*/g,'<em>$1</em>')
+   .replace(/(^|[^\p{L}\p{N}_])_(?=\S)(.*?\S)_(?![\p{L}\p{N}_])/gu,'$1<em>$2</em>')
+   .replace(/~~(?=\S)(.*?\S)~~/g,'<del>$1</del>')
+   .replace(/==(?=\S)(.*?\S)==/g,'<mark>$1</mark>')
+   .replace(/(^|\s)#((?=[\p{N}_\/-]*\p{L})[\p{L}\p{N}_\/-]+)/gu,'$1<span class="tag">#$2</span>');
+  const volta=t=>t.replace(/\u0000(\d+)\u0000/g,(_,i)=>volta(guarda[i]));
+  return volta(s);
+}
+function markdown(texto){
+  const L=texto.split('\n'), h=[];
+  const celulas=l=>l.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim());
+  for(let i=0;i<L.length;i++){
+    const l=L[i];let m;
+    if(/^\s*```/.test(l)){const c=[];while(++i<L.length&&!/^\s*```/.test(L[i]))c.push(L[i]);h.push(`<pre><code>${esc(c.join('\n'))}</code></pre>`);continue}
+    if(m=l.match(/^(#{1,6})\s+(.*)/)){h.push(`<h${m[1].length}>${emLinha(m[2])}</h${m[1].length}>`);continue}
+    if(/^\s*([-*_])(\s*\1){2,}\s*$/.test(l)){h.push('<hr>');continue}
+    if(/^>/.test(l)){
+      const q=[];while(i<L.length&&/^>/.test(L[i]))q.push(L[i++].replace(/^>\s?/,''));i--;
+      const c=q[0].match(/^\[!(\w+)\][+-]?\s*(.*)/);
+      if(c) h.push(`<div class="callout"><strong>${emLinha(c[2]||c[1][0].toUpperCase()+c[1].slice(1))}</strong>${q.slice(1).map(emLinha).join('<br>')}</div>`);
+      else h.push(`<blockquote>${q.map(emLinha).join('<br>')}</blockquote>`);
+      continue;
+    }
+    if(l.includes('|')&&/^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/.test(L[i+1]||'')&&(L[i+1]||'').includes('|')){
+      let t=`<div class="o-tabela"><table><tr>${celulas(l).map(c=>`<th>${emLinha(c)}</th>`).join('')}</tr>`;i+=2;
+      while(i<L.length&&L[i].includes('|'))t+=`<tr>${celulas(L[i++]).map(c=>`<td>${emLinha(c)}</td>`).join('')}</tr>`;
+      i--;h.push(t+'</table></div>');continue;
+    }
+    if(m=l.match(/^(\s*)([-*+]|\d+[.)])\s+(.*)/)){
+      const rec=`style="margin-left:${Math.min(m[1].replace(/\t/g,'    ').length,16)*9}px"`;
+      const t=m[3].match(/^\[( |x|X)\](?:\s+(.*))?$/);
+      if(t){const ok=t[1]!==' ';h.push(`<div class="item${ok?' feito':''}" ${rec}><input type="checkbox" data-linha="${i}" aria-label="Tarefa" ${ok?'checked':''}><span>${emLinha(t[2]||'')}</span></div>`)}
+      else h.push(`<div class="item" ${rec}><i>${/\d/.test(m[2])?m[2]:'•'}</i><span>${emLinha(m[3])}</span></div>`);
+      continue;
+    }
+    h.push(`<p>${emLinha(l)}</p>`);
+  }
+  return h.join('');
+}
+if(!Array.isArray(f.notas)||!f.notas.length){
+  f.notas=[{id:1,titulo:'Exemplo',texto:'# Diário da campanha\nUse **negrito**, *itálico*, ~~riscado~~ e ==destaque==. #sessão\n\n## Missões\n- [ ] Falar com o taverneiro\n- [x] Chegar à vila\n\n> [!note] Pista\n> Ligue notas assim: [[NPCs]]'}];
+  f.notaAtual=1;
+}
+const nota=()=>f.notas.find(n=>n.id===f.notaAtual)||f.notas[0];
+let editando=false;
+const ICONE={ler:'<svg viewBox="0 0 24 24"><path d="M3 5h6a3 3 0 013 3v12a2 2 0 00-2-2H3zM21 5h-6a3 3 0 00-3 3v12a2 2 0 012-2h7z"/></svg>',editar:'<svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg>'};
+function mostrar(){
+  const n=nota();f.notaAtual=n.id;
+  $('oTitulo').value=n.titulo;$('oEditor').value=n.texto;
+  $('oEditor').hidden=!editando;$('oLeitura').hidden=editando;
+  if(!editando)$('oLeitura').innerHTML=n.texto?markdown(n.texto):'<p style="color:#999">Nota vazia. Toque para escrever.</p>';
+  $('oModo').innerHTML=editando?ICONE.ler:ICONE.editar;
+  $('oModo').setAttribute('aria-label',editando?'Ver formatado':'Editar');$('oBarra').hidden=!editando;conta();
+}
+function lista(){
+  $('oLista').replaceChildren(...f.notas.filter(achouNota).map(n=>{const b=document.createElement('button');b.textContent=n.titulo||'Sem título';b.setAttribute('aria-current',n.id===f.notaAtual);b.onclick=()=>abrirNota(n.id);return b}));
+}
+let confirmar=false;
+function menu(aberto){$('oLado').hidden=!aberto;$('oMenu').setAttribute('aria-expanded',aberto);confirmar=false;$('oApagar').textContent='Apagar nota atual';if(aberto)lista()}
+function abrirNota(id,editar=false){f.notaAtual=id;editando=editar;menu(false);mostrar();$('oLeitura').scrollTop=$('oEditor').scrollTop=0;salvar()}
+function criar(titulo){
+  let t=titulo||'Sem título',i=1;while(!titulo&&f.notas.some(n=>n.titulo===t))t='Sem título '+(++i);
+  const id=Math.max(0,...f.notas.map(n=>n.id))+1;f.notas.push({id,titulo:t,texto:''});abrirNota(id,true);$('oEditor').focus();
+}
+$('tNotas').onclick=()=>{editando=false;menu(false);mostrar();$('obs').showModal();$('oLeitura').focus()};
+$('oFechar').onclick=()=>$('obs').close();
+$('oMenu').onclick=()=>menu($('oLado').hidden);
+$('oNova').onclick=()=>criar();
+$('oApagar').onclick=()=>{
+  if(!confirmar){confirmar=true;$('oApagar').textContent='Toque de novo para apagar';return}
+  f.notas=f.notas.filter(n=>n.id!==f.notaAtual);
+  if(!f.notas.length)f.notas=[{id:1,titulo:'Sem título',texto:''}];
+  abrirNota(f.notas[0].id);
+};
+$('oModo').onclick=()=>{editando=!editando;menu(false);mostrar();if(editando)$('oEditor').focus()};
+$('oTitulo').oninput=e=>{nota().titulo=e.target.value;if(!$('oLado').hidden)lista();salvar()};
+$('oEditor').oninput=e=>{nota().texto=e.target.value;salvar();conta()};
+$('oEditor').onfocus=()=>menu(false);
+// Enter continua listas e tarefas; Enter em item vazio encerra a lista
+$('oEditor').addEventListener('keydown',e=>{
+  const t=e.target;if(e.key!=='Enter'||e.shiftKey||e.isComposing||t.selectionStart!==t.selectionEnd)return;
+  const p=t.selectionStart,ini=t.value.lastIndexOf('\n',p-1)+1,linha=t.value.slice(ini,p);
+  const m=linha.match(/^(\s*)([-*+]|\d+[.)]|>)(\s+)(\[[ xX]\]\s+)?/);if(!m)return;
+  e.preventDefault();
+  if(linha.length===m[0].length)t.setRangeText('',ini,p,'end');
+  else{const marca=/\d/.test(m[2])?(parseInt(m[2])+1)+m[2].slice(-1):m[2];t.setRangeText('\n'+m[1]+marca+m[3]+(m[4]?'[ ] ':''),p,p,'end')}
+  t.dispatchEvent(new Event('input'));
+});
+$('oLeitura').addEventListener('click',e=>{
+  if(!$('oLado').hidden)return menu(false);
+  const c=e.target.closest('input[data-linha]');
+  if(c){const n=nota(),L=n.texto.split('\n'),i=+c.dataset.linha;L[i]=L[i].replace(/\[[ xX]\]/,c.checked?'[x]':'[ ]');n.texto=L.join('\n');salvar();mostrar();return}
+  const a=e.target.closest('a');
+  if(a){if(a.dataset.nota!==undefined){const alvo=f.notas.find(n=>n.titulo.toLowerCase()===a.dataset.nota.toLowerCase());alvo?abrirNota(alvo.id):criar(a.dataset.nota)}return}
+  if(String(getSelection()))return;
+  editando=true;mostrar();$('oEditor').focus();
+});
+$('oLeitura').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.nota!==undefined)e.target.click()});
+// extras do bloco de notas: formatação, busca, duplicar, exportar e contador
+function conta(){const t=nota().texto||'',p=t.trim()?t.trim().split(/\s+/).length:0;$('oConta').textContent=p+(p===1?' palavra':' palavras')+' · '+t.length+' caracteres'}
+function achouNota(n){const q=$('oBusca').value.trim().toLowerCase();return !q||(n.titulo+'\n'+n.texto).toLowerCase().includes(q)}
+$('oBusca').oninput=lista;
+function fim(){const t=$('oEditor');t.focus();t.dispatchEvent(new Event('input'))}
+function envolver(a,b){const t=$('oEditor'),i=t.selectionStart,j=t.selectionEnd,sel=t.value.slice(i,j);t.setRangeText(a+sel+b,i,j,'end');if(!sel)t.selectionStart=t.selectionEnd=i+a.length;fim()}
+function linhas(pre){const t=$('oEditor'),i=t.value.lastIndexOf('\n',t.selectionStart-1)+1;let j=t.value.indexOf('\n',t.selectionEnd);if(j<0)j=t.value.length;
+  t.setRangeText(t.value.slice(i,j).split('\n').map(l=>l.startsWith(pre)?l.slice(pre.length):pre+l).join('\n'),i,j,'end');fim()}
+const ACOES={n:()=>envolver('**','**'),i:()=>envolver('*','*'),r:()=>envolver('~~','~~'),d:()=>envolver('==','=='),h:()=>linhas('## '),l:()=>linhas('- '),t:()=>linhas('- [ ] '),q:()=>linhas('> ')};
+$('oBarra').addEventListener('pointerdown',e=>e.preventDefault());
+$('oBarra').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b)ACOES[b.dataset.a]()});
+$('oEditor').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&'bi'.includes(e.key.toLowerCase())){e.preventDefault();ACOES[e.key.toLowerCase()==='b'?'n':'i']()}});
+$('oDup').onclick=()=>{const n=nota(),id=Math.max(0,...f.notas.map(x=>x.id))+1;f.notas.push({id,titulo:(n.titulo||'Sem título')+' (cópia)',texto:n.texto});abrirNota(id)};
+$('oExp').onclick=()=>{const n=nota(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([n.texto],{type:'text/markdown'}));a.download=(n.titulo||'nota').replace(/[\/:*?"<>|]/g,'_')+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);menu(false)};
+</script>
+
+
+<style>
+#info{font-weight:400;font-size:15px;line-height:1.35}
+#info h3{margin:16px 0 6px;font-size:17px;border-bottom:1px solid var(--fg);padding-bottom:3px}
+#info p{margin:6px 0 0}#info .fut{opacity:.6}#info small{display:block;margin-top:16px;font-size:12px;opacity:.7}
+#info h4{margin:12px 0 0;font-size:19px;text-align:center}
+@keyframes pisca{0%,100%{color:var(--fg)}25%{color:var(--prof)}}.campo input.pisca{animation:pisca .9s ease-out 1}
+</style>
+<script>
+// Formato: "Rótulo: texto" = ficha; "nível|A ou P|Nome|texto" = habilidade ativa ou passiva
+const D=(nomes,linhas)=>({nomes:nomes.split('/'),linhas:linhas.trim().split('\n')});
+const BASE={
+raca:[
+D('Draconato/Dragonborn',`
+Corpo: Médio, deslocamento 9 m (30 pés)
+Resistências: ao tipo de dano do ancestral: ácido (negro, cobre), elétrico (azul, bronze), fogo (latão, ouro, vermelho), veneno (verde) ou frio (prata, branco)
+Sentidos: visão no escuro 18 m
+1|A|Sopro|Troca um ataque por cone de 4,5 m ou linha de 9 m. Salvaguarda de AGI (CD 8 + CON + Prof.). 1d10 (2d10 nv 5, 3d10 nv 11, 4d10 nv 17), metade se passar. Usos = Prof. por descanso longo
+5|A|Voo Dracônico|Ação bônus: asas por 10 min, voo igual ao deslocamento. 1 vez por descanso longo`),
+D('Anão/Anã/Dwarf',`
+Corpo: Médio, deslocamento 9 m
+Resistências: veneno; vantagem contra a condição Envenenado
+Sentidos: visão no escuro 36 m
+1|P|Tenacidade Anã|+1 PV máximo e +1 a cada nível
+1|A|Especialização em Rochas|Ação bônus: sentido sísmico 18 m por 10 min sobre pedra. Usos = Prof. por descanso longo`),
+D('Elfo/Elfa/Elf',`
+Corpo: Médio, deslocamento 9 m
+Sentidos: visão no escuro 18 m
+Acostumado com: proficiência em Intuição, Percepção ou Sobrevivência
+1|P|Ancestral Feérico|Vantagem contra a condição Enfeitiçado
+1|P|Transe|Não precisa dormir; magia não o adormece; descanso longo em 4 horas
+Linhagem: escolha Drow, Alto Elfo ou Elfo da Floresta (cada um tem a sua ficha)`),
+D('Drow/Elfo Negro/Dark Elf',`
+Corpo: Médio, deslocamento 9 m
+Sentidos: visão no escuro 36 m
+Acostumado com: proficiência em Intuição, Percepção ou Sobrevivência
+1|P|Ancestral Feérico|Vantagem contra a condição Enfeitiçado
+1|P|Transe|Não precisa dormir; magia não o adormece; descanso longo em 4 horas
+1|A|Linhagem Drow|Dancing Lights; Faerie Fire (nv 3); Darkness (nv 5)`),
+D('Alto Elfo/High Elf',`
+Corpo: Médio, deslocamento 9 m
+Sentidos: visão no escuro 18 m
+Acostumado com: proficiência em Intuição, Percepção ou Sobrevivência
+1|P|Ancestral Feérico|Vantagem contra a condição Enfeitiçado
+1|P|Transe|Não precisa dormir; magia não o adormece; descanso longo em 4 horas
+1|A|Linhagem Alto Elfo|Prestidigitation; Detect Magic (nv 3); Misty Step (nv 5)`),
+D('Elfo da Floresta/Elfo Silvestre/Wood Elf',`
+Corpo: Médio, deslocamento 10,5 m
+Sentidos: visão no escuro 18 m
+Acostumado com: proficiência em Intuição, Percepção ou Sobrevivência
+1|P|Ancestral Feérico|Vantagem contra a condição Enfeitiçado
+1|P|Transe|Não precisa dormir; magia não o adormece; descanso longo em 4 horas
+1|A|Linhagem Floresta|Druidcraft; Longstrider (nv 3); Pass without Trace (nv 5)`),
+D('Gnomo/Gnoma/Gnome',`
+Corpo: Pequeno, deslocamento 9 m
+Sentidos: visão no escuro 18 m
+1|P|Astúcia Gnômica|Vantagem em salvaguardas de INT, SAB e CAR
+Linhagem: escolha Gnomo da Floresta ou Gnomo das Rochas (cada um tem a sua ficha)`),
+D('Gnomo da Floresta/Forest Gnome',`
+Corpo: Pequeno, deslocamento 9 m
+Sentidos: visão no escuro 18 m
+1|P|Astúcia Gnômica|Vantagem em salvaguardas de INT, SAB e CAR
+1|A|Gnomo da Floresta|Minor Illusion; Speak with Animals grátis (usos = Prof.)`),
+D('Gnomo das Rochas/Rock Gnome',`
+Corpo: Pequeno, deslocamento 9 m
+Sentidos: visão no escuro 18 m
+1|P|Astúcia Gnômica|Vantagem em salvaguardas de INT, SAB e CAR
+1|A|Gnomo das Rochas|Mending e Prestidigitation; cria até 3 engenhocas (CA 5, 1 PV) por 8 h`),
+D('Golias/Goliath',`
+Corpo: Médio, deslocamento 10,5 m
+1|P|Porte Poderoso|Vantagem para escapar de Agarrado; carrega como um tamanho maior
+1|A|Ancestral Gigante (escolha 1)|Usos = Prof. por descanso longo. Nuvem: teleporte 9 m. Fogo: +1d10 de fogo. Gelo: +1d6 de frio e -3 m no alvo. Colina: derruba alvo Grande ou menor. Pedra: reação, reduz dano em 1d12 + CON. Tempestade: reação, 1d8 trovejante em quem o feriu (18 m)
+5|A|Forma Grande|Ação bônus por 10 min: tamanho Grande, vantagem em testes de FOR, +3 m. 1 vez por descanso longo`),
+D('Halfling/Pequenino',`
+Corpo: Pequeno, deslocamento 9 m
+1|P|Corajoso|Vantagem contra a condição Amedrontado
+1|P|Agilidade Halfling|Atravessa o espaço de criaturas maiores
+1|P|Sorte|Ao tirar 1 em teste com d20, rola de novo e usa o novo valor
+1|A|Furtividade Natural|Pode se esconder atrás de criatura um tamanho maior`),
+D('Humano/Humana/Human',`
+Corpo: Médio ou Pequeno, deslocamento 9 m
+Acostumado com: 1 perícia à escolha e 1 talento de origem
+1|P|Engenhoso|Ganha Inspiração Heroica a cada descanso longo`),
+D('Orc/Orque',`
+Corpo: Médio, deslocamento 9 m
+Sentidos: visão no escuro 36 m
+1|A|Surto de Adrenalina|Disparada como ação bônus e PV temporários = Prof. Usos = Prof. por descanso curto ou longo
+1|P|Resistência Implacável|Ao cair a 0 PV sem morrer, fica com 1 PV. 1 vez por descanso longo`),
+D('Tiefling/Tiferino/Tiferina',`
+Corpo: Médio ou Pequeno, deslocamento 9 m
+Sentidos: visão no escuro 18 m
+1|A|Presença Sobrenatural|Truque Thaumaturgy
+Linhagem: escolha Abissal, Ctônico ou Infernal (cada um tem a sua ficha)`),
+D('Tiefling Abissal/Tiferino Abissal/Abyssal Tiefling',`
+Corpo: Médio ou Pequeno, deslocamento 9 m
+Resistências: veneno
+Sentidos: visão no escuro 18 m
+1|A|Presença Sobrenatural|Truque Thaumaturgy
+1|A|Legado Abissal|Poison Spray; Ray of Sickness (nv 3); Hold Person (nv 5)`),
+D('Tiefling Ctônico/Tiferino Ctônico/Chthonic Tiefling',`
+Corpo: Médio ou Pequeno, deslocamento 9 m
+Resistências: necrótico
+Sentidos: visão no escuro 18 m
+1|A|Presença Sobrenatural|Truque Thaumaturgy
+1|A|Legado Ctônico|Chill Touch; False Life (nv 3); Ray of Enfeeblement (nv 5)`),
+D('Tiefling Infernal/Tiferino Infernal/Infernal Tiefling',`
+Corpo: Médio ou Pequeno, deslocamento 9 m
+Resistências: fogo
+Sentidos: visão no escuro 18 m
+1|A|Presença Sobrenatural|Truque Thaumaturgy
+1|A|Legado Infernal|Fire Bolt; Hellish Rebuke (nv 3); Darkness (nv 5)`)
+],
+antecedente:[
+D('Acólito/Acolyte',`
+Atributos: INT, SAB, CAR (+2 em um e +1 em outro, ou +1 nos três; máx. 20)
+Perícias: Intuição e Religião
+Ferramentas: suprimentos de calígrafo
+Talento: Iniciado em Magia (Clérigo)`),
+D('Criminoso/Criminosa/Criminal',`
+Atributos: AGI, CON, INT (+2 em um e +1 em outro, ou +1 nos três; máx. 20)
+Perícias: Prestidigitação e Furtividade
+Ferramentas: ferramentas de ladrão
+Talento: Alerta`),
+D('Sábio/Sábia/Sage',`
+Atributos: CON, INT, SAB (+2 em um e +1 em outro, ou +1 nos três; máx. 20)
+Perícias: Arcanismo e História
+Ferramentas: suprimentos de calígrafo
+Talento: Iniciado em Magia (Mago)`),
+D('Soldado/Soldier',`
+Atributos: FOR, AGI, CON (+2 em um e +1 em outro, ou +1 nos três; máx. 20)
+Perícias: Atletismo e Intimidação
+Ferramentas: um jogo à escolha
+Talento: Atacante Selvagem`)
+],
+talento:[
+D('Alerta/Alert',`
+Tipo: origem
+1|P|Iniciativa treinada|Soma Prof. na iniciativa
+1|A|Troca de Iniciativa|Troca sua iniciativa com um aliado voluntário`),
+D('Iniciado em Magia/Magic Initiate',`
+Tipo: origem (pode repetir com outra lista)
+Atributo de magia: INT, SAB ou CAR
+1|A|Magias|2 truques e 1 magia de 1º círculo de Clérigo, Druida ou Mago; a de 1º círculo sai 1 vez grátis por descanso longo`),
+D('Atacante Selvagem/Savage Attacker',`
+Tipo: origem
+1|A|Golpe Selvagem|1 vez por turno, rola o dano da arma duas vezes e escolhe`),
+D('Habilidoso/Perito/Skilled',`
+Tipo: origem (pode repetir)
+Acostumado com: 3 perícias ou ferramentas à escolha`),
+D('Aumento no Valor de Atributo/Aumento de Atributo/Ability Score Improvement',`
+Tipo: geral, nível 4+
+Atributos: +2 em um ou +1 em dois (máx. 20)`),
+D('Agarrador/Grappler',`
+Tipo: geral, nível 4+, FOR ou AGI 13+
+Atributos: +1 FOR ou AGI
+1|A|Socar e Agarrar|1 vez por turno, o ataque desarmado causa dano e agarra
+1|P|Vantagem|Vantagem em ataques contra quem você agarrou
+1|P|Lutador Rápido|Move sem custo extra o agarrado do seu tamanho ou menor`),
+D('Arquearia/Arquearismo/Archery',`
+Tipo: estilo de luta
+1|P|Pontaria|+2 em ataques com armas à distância`),
+D('Defesa/Defense',`
+Tipo: estilo de luta
+1|P|Proteção|+1 na CA usando armadura`),
+D('Combate com Armas Grandes/Great Weapon Fighting',`
+Tipo: estilo de luta
+1|P|Golpe pesado|Com arma em duas mãos, 1 ou 2 no dado de dano conta como 3`),
+D('Combate com Duas Armas/Two-Weapon Fighting',`
+Tipo: estilo de luta
+1|P|Segundo golpe|Soma o modificador no dano do ataque extra de arma Leve`),
+D('Dádiva da Proeza em Combate/Boon of Combat Prowess',`
+Tipo: dádiva épica, nível 19+
+Atributos: +1 em um (máx. 30)
+1|A|Mira Incomparável|Transforma um erro em acerto; volta no seu próximo turno`),
+D('Dádiva da Viagem Dimensional/Boon of Dimensional Travel',`
+Tipo: dádiva épica, nível 19+
+Atributos: +1 em um (máx. 30)
+1|A|Passos Cintilantes|Após Atacar ou usar Magia, teleporta 9 m`),
+D('Dádiva do Destino/Boon of Fate',`
+Tipo: dádiva épica, nível 19+
+Atributos: +1 em um (máx. 30)
+1|A|Alterar Destino|Soma ou subtrai 2d4 em um d20 a até 18 m; recarrega na iniciativa ou descanso`),
+D('Dádiva da Ofensiva Irresistível/Boon of Irresistible Offense',`
+Tipo: dádiva épica, nível 19+
+Atributos: +1 FOR ou AGI (máx. 30)
+1|P|Superar Defesas|Dano concussivo, perfurante e cortante ignora resistência
+1|P|Golpe Esmagador|Com 20 no ataque, dano extra igual ao atributo aumentado`),
+D('Dádiva do Espírito Noturno/Boon of the Night Spirit',`
+Tipo: dádiva épica, nível 19+
+Atributos: +1 em um (máx. 30)
+Resistências: na penumbra ou escuridão, todos os danos exceto psíquico e radiante
+1|A|Fundir-se às Sombras|Ação bônus: Invisível na penumbra até agir`),
+D('Dádiva da Recordação de Magia/Boon of Spell Recall',`
+Tipo: dádiva épica, nível 19+, com Conjuração
+Atributos: +1 INT, SAB ou CAR (máx. 30)
+1|P|Conjuração livre|Ao usar espaço de 1º a 4º, role 1d4; se igualar o círculo, não gasta`),
+D('Dádiva da Visão Verdadeira/Boon of Truesight',`
+Tipo: dádiva épica, nível 19+
+Atributos: +1 em um (máx. 30)
+1|P|Visão Verdadeira|Alcance de 18 m`)
+],
+classe:[
+D('Bárbaro/Bárbara/Barbarian',`
+Atributo principal: FOR
+Dado de vida: d12
+Salvaguardas: FOR e CON
+Perícias (2): Adestrar Animais, Atletismo, Intimidação, Natureza, Percepção, Sobrevivência
+Acostumado com: armas simples e marciais; armaduras leves, médias e escudos
+Resistências: em Fúria, concussivo, perfurante e cortante
+1|A|Fúria|2 usos (3 nv 3, 4 nv 6, 5 nv 12, 6 nv 17), dano +2 (+3 nv 9, +4 nv 16)
+1|P|Defesa sem Armadura|CA 10 + AGI + CON
+1|P|Maestria em Armas|2 armas (3 nv 4, 4 nv 10)
+2|P|Sentido de Perigo|Vantagem em salvaguardas de AGI
+2|A|Ataque Descuidado|Vantagem nos ataques de FOR, e inimigos ganham vantagem contra você
+3|P|Conhecimento Primitivo|+1 perícia; em Fúria usa FOR em algumas perícias
+3|A|Frenesi (Berserker)|Dano extra em d6 no primeiro acerto com Ataque Descuidado
+5|P|Ataque Extra|2 ataques
+5|P|Movimento Rápido|+3 m sem armadura pesada
+6|P|Fúria Irracional (Berserker)|Imune a Enfeitiçado e Amedrontado em Fúria
+7|P|Instinto Feral|Vantagem na iniciativa
+7|A|Bote Instintivo|Move metade do deslocamento ao entrar em Fúria
+9|A|Golpe Brutal|Abre mão da vantagem por +1d10 e empurrão ou lentidão
+10|A|Retaliação (Berserker)|Reação: ataca quem o feriu a 1,5 m
+11|P|Fúria Implacável|A 0 PV em Fúria, CD 10 de CON para voltar
+13|P|Golpe Brutal Aprimorado|Novos efeitos
+14|A|Presença Intimidadora (Berserker)|Ação bônus: amedronta em 9 m
+15|P|Fúria Persistente|Dura 10 min; recupera usos na iniciativa 1 vez
+17|P|Golpe Brutal Superior|2d10 e dois efeitos
+18|P|Força Indomável|Teste de FOR nunca menor que o valor de FOR
+20|P|Campeão Primitivo|+4 FOR e CON (máx. 25)`),
+D('Bardo/Barda/Bard',`
+Atributo principal: CAR
+Dado de vida: d8
+Salvaguardas: AGI e CAR
+Perícias: 3 quaisquer
+Acostumado com: armas simples, armadura leve, 3 instrumentos
+1|A|Inspiração de Bardo|Ação bônus: dá d6 (d8 nv 5, d10 nv 10, d12 nv 15). Usos = CAR
+1|A|Conjuração|Magias com CAR
+2|P|Especialização|2 perícias (+2 no nv 9)
+2|P|Pau pra Toda Obra|Meia Prof. em perícias sem proficiência
+3|P|Proficiências Bônus (Conhecimento)|+3 perícias
+3|A|Palavras Cortantes (Conhecimento)|Reação: subtrai a Inspiração de uma rolagem
+5|P|Fonte de Inspiração|Inspiração volta em descanso curto
+6|P|Descobertas Mágicas (Conhecimento)|2 magias de outras listas
+7|A|Contra-encanto|Reação: repete salvaguarda contra Enfeitiçado ou Amedrontado
+10|P|Segredos Mágicos|Magias de Bardo, Clérigo, Druida e Mago
+14|A|Perícia Inigualável (Conhecimento)|Soma Inspiração a um teste ou ataque falho
+18|P|Inspiração Superior|Na iniciativa, volta a ter 2 usos
+20|P|Palavras da Criação|Power Word Heal e Power Word Kill`),
+D('Bruxo/Bruxa/Warlock',`
+Atributo principal: CAR
+Dado de vida: d8
+Salvaguardas: SAB e CAR
+Perícias (2): Arcanismo, Enganação, História, Intimidação, Investigação, Natureza, Religião
+Acostumado com: armas simples, armadura leve
+1|A|Magia de Pacto|Magias com CAR
+1|P|Invocações Místicas|Poderes à escolha; aumentam com o nível
+2|A|Astúcia Mágica|Rito de 1 min recupera metade dos espaços, 1 vez por descanso longo
+3|P|Bênção do Obscuro (Ínfero)|PV temporários = CAR + nível ao derrubar inimigo
+3|P|Magias do Patrono (Ínfero)|Sempre preparadas
+6|A|Sorte do Obscuro (Ínfero)|+1d10 em teste ou salvaguarda; usos = CAR
+9|A|Contatar Patrono|Contact Other Plane grátis
+10|P|Resiliência Ínfera (Ínfero)|Resistência a um dano (exceto energético), troca no descanso
+11|A|Arcana Mística|Magia grátis de 6º círculo (7º nv 13, 8º nv 15, 9º nv 17)
+14|A|Lançar no Inferno (Ínfero)|8d10 psíquico e Incapacitado; salvaguarda de CAR
+20|P|Mestre Místico|Astúcia Mágica recupera todos os espaços`),
+D('Clérigo/Clériga/Cleric',`
+Atributo principal: SAB
+Dado de vida: d8
+Salvaguardas: SAB e CAR
+Perícias (2): História, Intuição, Medicina, Persuasão, Religião
+Acostumado com: armas simples; armaduras leves, médias e escudos
+1|A|Conjuração|Magias com SAB
+1|P|Ordem Divina|Protetor (armas marciais, armadura pesada) ou Taumaturgo (+1 truque, bônus em Arcanismo e Religião)
+2|A|Canalizar Divindade|2 usos (3 nv 6, 4 nv 18): Centelha Divina cura ou fere 1d8 + SAB; Expulsar Mortos-Vivos
+3|P|Discípulo da Vida (Vida)|Cura extra 2 + círculo
+3|P|Magias de Domínio (Vida)|Sempre preparadas
+3|A|Preservar a Vida (Vida)|Divide cura de 5x nível entre feridos, até metade dos PV
+5|P|Queimar Mortos-Vivos|Expulsar causa dano radiante
+6|P|Curandeiro Abençoado (Vida)|Cura a si ao curar outros
+7|P|Golpes Abençoados|+1d8 na arma ou SAB no truque
+10|A|Intervenção Divina|Magia até 5º círculo sem espaço, 1 vez por descanso longo
+14|P|Golpes Aprimorados|2d8, ou PV temporários nos truques
+17|P|Cura Suprema (Vida)|Dados de cura no máximo
+20|A|Intervenção Maior|Pode conjurar Wish`),
+D('Druida/Druid',`
+Atributo principal: SAB
+Dado de vida: d8
+Salvaguardas: INT e SAB
+Perícias (2): Arcanismo, Adestrar Animais, Intuição, Medicina, Natureza, Percepção, Religião, Sobrevivência
+Acostumado com: armas simples, armadura leve, escudos, kit de herbalismo
+Resistências: nível 10, pela terra: fogo, frio, elétrico ou veneno
+1|A|Conjuração|Magias com SAB
+1|P|Druídico|Idioma secreto; Speak with Animals preparada
+1|P|Ordem Primal|Mago (+1 truque) ou Protetor (armas marciais, armadura média)
+2|A|Forma Selvagem|Ação bônus: vira fera. 2 usos (3 nv 6, 4 nv 17)
+2|A|Companheiro Selvagem|Find Familiar usando espaço ou Forma Selvagem
+3|P|Magias do Círculo (Terra)|Conforme a terra escolhida
+3|A|Auxílio da Terra (Terra)|2d6 necrótico em área e 2d6 de cura (3d6 nv 10, 4d6 nv 14)
+5|A|Ressurgimento Selvagem|Troca espaço de magia por Forma Selvagem e vice-versa
+6|P|Recuperação Natural (Terra)|Recupera espaços no descanso curto
+7|P|Fúria Elemental|SAB nos truques ou +1d8 elemental
+10|P|Proteção da Natureza (Terra)|Imune a Envenenado e resistência da terra
+14|A|Santuário Natural (Terra)|Árvores espectrais dão cobertura
+15|P|Fúria Aprimorada|2d8 ou maior alcance
+18|P|Magias Bestiais|Conjura em forma de fera
+20|P|Arquidruida|Recupera Forma Selvagem; envelhece devagar`),
+D('Feiticeiro/Feiticeira/Sorcerer',`
+Atributo principal: CAR
+Dado de vida: d6
+Salvaguardas: CON e CAR
+Perícias (2): Arcanismo, Enganação, Intuição, Intimidação, Persuasão, Religião
+Acostumado com: armas simples, sem armadura
+Resistências: nível 6 (Dracônico), um tipo de dano escolhido
+1|A|Conjuração|Magias com CAR
+1|A|Feitiçaria Inata|1 min: +1 na CD e vantagem em ataques mágicos; 2 usos
+2|A|Fonte de Magia|Pontos de feitiçaria trocados por espaços
+2|A|Metamagia|Modifica magias gastando pontos (mais no nv 10 e 17)
+3|P|Resiliência Dracônica (Dracônico)|+PV e CA 10 + AGI + CAR sem armadura
+5|P|Restauração|Recupera pontos no descanso curto, 1 vez por descanso longo
+6|P|Afinidade Elemental (Dracônico)|Resistência e soma CAR ao dano
+7|A|Feitiçaria Encarnada|Reativa Feitiçaria Inata com pontos; 2 metamagias
+14|A|Asas de Dragão (Dracônico)|Voo 18 m por 1 h
+18|A|Companheiro Dracônico (Dracônico)|Summon Dragon 1 vez grátis
+20|P|Apoteose Arcana|1 metamagia grátis por turno na Feitiçaria Inata`),
+D('Guerreiro/Guerreira/Fighter',`
+Atributo principal: FOR ou AGI
+Dado de vida: d10
+Salvaguardas: FOR e CON
+Perícias (2): Acrobacia, Adestrar Animais, Atletismo, História, Intuição, Intimidação, Persuasão, Percepção, Sobrevivência
+Acostumado com: armas simples e marciais; todas as armaduras e escudos
+1|P|Estilo de Luta|Um talento de estilo
+1|A|Retomar o Fôlego|Ação bônus: cura 1d10 + nível; 2 usos (3 nv 4, 4 nv 10)
+1|P|Maestria em Armas|3 armas (até 6)
+2|A|Surto de Ação|Uma ação extra por descanso (2 usos nv 17)
+2|A|Mente Tática|Gasta Fôlego para somar 1d10 em teste falho
+3|P|Crítico Aprimorado (Campeão)|Crítico em 19–20
+3|P|Atleta Notável (Campeão)|Vantagem em iniciativa e Atletismo
+5|P|Ataque Extra|2 ataques (3 nv 11, 4 nv 20)
+5|P|Passo Tático|Move ao usar o Fôlego
+7|P|Estilo Adicional (Campeão)|Outro estilo de luta
+9|A|Indomável|Repete salvaguarda somando o nível
+9|A|Mestre Tático|Troca a maestria da arma
+10|P|Guerreiro Heroico (Campeão)|Inspiração Heroica em combate
+13|P|Ataques Estudados|Após errar, vantagem no próximo
+15|P|Crítico Superior (Campeão)|Crítico em 18–20
+18|P|Sobrevivente (Campeão)|Cura quando ferido e melhor contra a morte`),
+D('Ladino/Ladina/Rogue',`
+Atributo principal: AGI
+Dado de vida: d8
+Salvaguardas: AGI e INT
+Perícias (4): Acrobacia, Atletismo, Enganação, Intuição, Intimidação, Investigação, Percepção, Persuasão, Prestidigitação, Furtividade
+Acostumado com: armas simples e marciais Leves ou Acuidade; armadura leve; ferramentas de ladrão
+1|P|Especialização|2 perícias (+2 no nv 6)
+1|A|Ataque Furtivo|+1d6, sobe até 10d6; precisa de vantagem ou aliado junto
+1|P|Gíria de Ladrão|Linguagem secreta e +1 idioma
+1|P|Maestria em Armas|2 armas
+2|A|Ação Ardilosa|Ação bônus: Disparada, Desengajar ou Esconder
+3|A|Mira Firme|Ação bônus: vantagem, sem se mover
+3|A|Mãos Rápidas (Ladrão)|Furto e uso de objetos como ação bônus
+3|P|Andarilho de Telhados (Ladrão)|Escalada e salto melhores
+5|A|Golpe Astuto|Troca dados do furtivo por efeitos
+5|A|Esquiva Sobrenatural|Reação: metade do dano
+7|P|Evasão|Salvaguarda de AGI: nenhum ou metade do dano
+7|P|Talento Confiável|Em teste proficiente, mínimo 10 no d20
+9|A|Furtividade Suprema (Ladrão)|Ataca sem se revelar
+11|P|Golpe Astuto Aprimorado|2 efeitos
+13|P|Usar Item Mágico (Ladrão)|4 sintonizações
+14|A|Golpes Desonestos|Atordoar, nocautear ou cegar
+15|P|Mente Escorregadia|Proficiência em salvaguardas de SAB e CAR
+17|P|Reflexos de Ladrão (Ladrão)|2 turnos na primeira rodada
+18|P|Elusivo|Ninguém tem vantagem contra você
+20|A|Golpe de Sorte|Transforma falha em 20`),
+D('Mago/Maga/Wizard',`
+Atributo principal: INT
+Dado de vida: d6
+Salvaguardas: INT e SAB
+Perícias (2): Arcanismo, História, Intuição, Investigação, Medicina, Natureza, Religião
+Acostumado com: armas simples, sem armadura
+1|A|Conjuração|Magias com INT, usando grimório
+1|P|Adepto Ritual|Rituais do grimório sem preparar
+1|A|Recuperação Arcana|Recupera espaços no descanso curto
+2|P|Erudito|Especialização em uma perícia
+3|P|Sábio da Evocação (Evocador)|Magias de evocação grátis no grimório
+3|P|Truque Potente (Evocador)|Truque causa metade mesmo se falhar
+5|A|Memorizar Magia|Troca 1 magia no descanso curto
+6|P|Esculpir Magias (Evocador)|Protege aliados das suas evocações
+10|P|Evocação Potencializada (Evocador)|Soma INT ao dano
+14|A|Sobrecarga (Evocador)|Dano máximo; repetir fere você
+18|P|Domínio de Magia|Uma de 1º e uma de 2º à vontade
+20|A|Magias Assinatura|Duas de 3º grátis por descanso`),
+D('Monge/Monja/Monk',`
+Atributo principal: AGI e SAB
+Dado de vida: d8
+Salvaguardas: FOR e AGI
+Perícias (2): Acrobacia, Atletismo, História, Intuição, Religião, Furtividade
+Acostumado com: armas simples e marciais Leves; 1 ferramenta ou instrumento
+Resistências: nível 18, ao ativar Defesa Superior, todos exceto energético
+1|A|Artes Marciais|d6 (d8 nv 5, d10 nv 11, d12 nv 17), golpe extra, usa AGI
+1|P|Defesa sem Armadura|CA 10 + AGI + SAB
+2|A|Foco do Monge|Pontos: Rajada de Golpes, Defesa Paciente, Passo do Vento
+2|P|Movimento sem Armadura|+3 m, até +9 m
+2|A|Metabolismo Incomum|Na iniciativa recupera foco e PV
+3|A|Defletir Ataques|Reação: reduz 1d10 + AGI + nível
+3|A|Técnica da Mão Espalmada (Mão Aberta)|Rajada empurra, derruba ou desorienta
+4|A|Queda Lenta|Reduz dano de queda em 5x nível
+5|P|Ataque Extra|2 ataques
+5|A|Golpe Atordoante|1 ponto, salvaguarda de CON
+6|P|Golpes Potencializados|Pode causar dano energético
+6|A|Integridade do Corpo (Mão Aberta)|Cura a si
+7|P|Evasão|Nenhum ou metade do dano
+9|P|Movimento Acrobático|Corre em paredes e líquidos
+10|P|Foco Elevado e Autorrestauração|Melhora o foco; encerra condições
+11|A|Passo Veloz (Mão Aberta)|Passo do Vento após outra ação bônus
+13|P|Defletir Energia|Defletir vale para qualquer dano
+14|P|Sobrevivente Disciplinado|Proficiência em todas as salvaguardas
+15|P|Foco Perfeito|Recupera foco na iniciativa
+17|A|Palma Vibrante (Mão Aberta)|10d12 energético
+18|A|Defesa Superior|3 pontos: resistência por 1 min
+20|P|Corpo e Mente|+4 AGI e SAB (máx. 25)`),
+D('Paladino/Paladina/Paladin',`
+Atributo principal: FOR e CAR
+Dado de vida: d10
+Salvaguardas: SAB e CAR
+Perícias (2): Atletismo, Intuição, Intimidação, Medicina, Persuasão, Religião
+Acostumado com: armas simples e marciais; todas as armaduras e escudos
+1|A|Mãos Consagradas|Reserva de cura 5x nível; 5 pontos curam veneno
+1|A|Conjuração|Magias com CAR
+1|P|Maestria em Armas|2 armas
+2|P|Estilo de Luta|Talento de estilo ou 2 truques de Clérigo
+2|A|Destruição do Paladino|Divine Smite, 1 vez grátis
+3|A|Canalizar Divindade|Sentido Divino; 2 usos (3 nv 11)
+3|A|Arma Sagrada (Devoção)|Soma CAR nos ataques por 10 min
+5|P|Ataque Extra|2 ataques
+5|A|Montaria Fiel|Find Steed, 1 vez grátis
+6|P|Aura de Proteção|Aliados somam CAR nas salvaguardas (3 m)
+7|P|Aura de Devoção (Devoção)|Aliados imunes a Enfeitiçado
+9|A|Repelir Inimigos|Amedronta alvos
+10|P|Aura de Coragem|Imunidade a Amedrontado
+11|P|Golpes Radiantes|+1d8 radiante corpo a corpo
+14|A|Toque Restaurador|Cura condições
+15|P|Destruição Protetora (Devoção)|Cobertura após Smite
+18|P|Aura Expandida|9 m
+20|A|Halo Sagrado (Devoção)|10 min: dano radiante e proteção`),
+D('Patrulheiro/Patrulheira/Guardião/Guardiã/Ranger',`
+Atributo principal: AGI e SAB
+Dado de vida: d10
+Salvaguardas: FOR e AGI
+Perícias (3): Adestrar Animais, Atletismo, Intuição, Investigação, Natureza, Percepção, Furtividade, Sobrevivência
+Acostumado com: armas simples e marciais; armaduras leves, médias e escudos
+1|A|Conjuração|Magias com SAB
+1|A|Inimigo Favorito|Hunter's Mark grátis, 2 usos (até 6)
+1|P|Maestria em Armas|2 armas
+2|P|Explorador Hábil|Especialização em 1 perícia e 2 idiomas
+2|P|Estilo de Luta|Talento de estilo ou 2 truques de Druida
+3|P|Saber do Caçador (Caçador)|Vê imunidades e resistências do alvo marcado
+3|P|Presa do Caçador (Caçador)|+1d8 em ferido ou ataque extra
+5|P|Ataque Extra|2 ataques
+6|P|Andarilho|+3 m, escalada e natação
+7|P|Táticas Defensivas (Caçador)|Escapa da horda ou resiste a múltiplos ataques
+9|P|Especialização|+2 perícias
+10|A|Incansável|PV temporários 1d8 + SAB; reduz exaustão
+11|P|Presa Superior (Caçador)|Marca atinge segundo alvo
+13|P|Caçador Implacável|Dano não quebra concentração da marca
+14|A|Véu da Natureza|Invisível, usos = SAB
+15|A|Defesa Superior (Caçador)|Reação: resistência ao dano
+17|P|Caçador Preciso|Vantagem contra o marcado
+18|P|Sentidos Selvagens|Percepção às cegas 9 m
+20|P|Matador de Inimigos|Dano da marca vira d10`)
+]};
+
+BASE.antecedente.push(
+D('Artesão/Artesã/Artisan',`
+Atributos: FOR, AGI, INT (+2 em um e +1 em outro, ou +1 nos três; máx. 20)
+Perícias: Investigação e Persuasão
+Ferramentas: um tipo de ferramenta de artesão
+Talento: Artífice`),
+D('Charlatão/Charlatã/Charlatan',`
+Atributos: AGI, CON, CAR (+2/+1 ou +1 nos três; máx. 20)
+Perícias: Enganação e Prestidigitação
+Ferramentas: kit de falsificação
+Talento: Habilidoso`),
+D('Artista/Entertainer',`
+Atributos: FOR, AGI, CAR (+2/+1 ou +1 nos três; máx. 20)
+Perícias: Acrobacia e Atuação
+Ferramentas: um instrumento musical
+Talento: Músico`),
+D('Fazendeiro/Fazendeira/Farmer',`
+Atributos: FOR, CON, SAB (+2/+1 ou +1 nos três; máx. 20)
+Perícias: Adestrar Animais e Natureza
+Ferramentas: ferramentas de carpinteiro
+Talento: Vigoroso`),
+D('Guarda/Guard',`
+Atributos: FOR, INT, SAB (+2/+1 ou +1 nos três; máx. 20)
+Perícias: Atletismo e Percepção
+Ferramentas: um jogo à escolha
+Talento: Alerta`),
+D('Guia/Guide',`
+Atributos: AGI, CON, SAB (+2/+1 ou +1 nos três; máx. 20)
+Perícias: Furtividade e Sobrevivência
+Ferramentas: ferramentas de cartógrafo
+Talento: Iniciado em Magia (Druida)`),
+D('Eremita/Hermit',`
+Atributos: CON, SAB, CAR (+2/+1 ou +1 nos três; máx. 20)
+Perícias: Medicina e Religião
+Ferramentas: kit de herbalismo
+Talento: Curandeiro
+Vida: passou anos isolado (retiro, meditação ou estudo) em busca de conhecimento
+1|P|Descoberta (2014)|Seu isolamento revelou uma verdade única e poderosa (evento, relíquia ou conhecimento), combinada com o Mestre`),
+D('Mercador/Merchant',`
+Atributos: CON, INT, CAR (+2/+1 ou +1 nos três; máx. 20)
+Perícias: Adestrar Animais e Persuasão
+Ferramentas: ferramentas de navegador
+Talento: Sortudo`),
+D('Nobre/Noble',`
+Atributos: FOR, INT, CAR (+2/+1 ou +1 nos três; máx. 20)
+Perícias: História e Persuasão
+Ferramentas: um jogo à escolha
+Talento: Habilidoso`),
+D('Marinheiro/Sailor',`
+Atributos: FOR, AGI, SAB (+2/+1 ou +1 nos três; máx. 20)
+Perícias: Acrobacia e Percepção
+Ferramentas: ferramentas de navegador
+Talento: Brigão de Taverna`),
+D('Escriba/Scribe',`
+Atributos: AGI, INT, SAB (+2/+1 ou +1 nos três; máx. 20)
+Perícias: Investigação e Percepção
+Ferramentas: suprimentos de calígrafo
+Talento: Habilidoso`),
+D('Viajante/Wayfarer',`
+Atributos: AGI, SAB, CAR (+2/+1 ou +1 nos três; máx. 20)
+Perícias: Intuição e Furtividade
+Ferramentas: ferramentas de ladrão
+Talento: Sortudo`));
+BASE.talento.push(
+D('Artífice/Crafter',`
+Tipo: origem
+1|P|Ferramentas|Proficiência em 3 ferramentas de artesão; desconto de 20% em itens não mágicos`),
+D('Curandeiro/Healer',`
+Tipo: origem
+1|A|Batalhão de Socorro|Usa um kit de curandeiro: cura 1d6 + 4 + nível do alvo em PV`),
+D('Sortudo/Lucky',`
+Tipo: origem
+1|A|Pontos de Sorte|Prof. pontos por descanso longo: vantagem em um d20 ou desvantagem no ataque contra você`),
+D('Músico/Musician',`
+Tipo: origem
+1|A|Canção de Encorajamento|Após descanso, dá Inspiração Heroica a aliados (Prof.) com um instrumento`),
+D('Brigão de Taverna/Tavern Brawler',`
+Tipo: origem
+1|P|Briga|Ataque desarmado d4, empurra 1,5 m ao acertar; re-rola 1 no dano`),
+D('Vigoroso/Tough',`
+Tipo: origem
+1|P|Vigor|PV máximo +2 por nível`),
+D('Atleta/Athlete',`
+Tipo: geral, nível 4+
+1|P|Escalada e Salto|Escala sem custo extra; levantar-se custa só 1,5 m`),
+D('Resiliente/Resilient',`
+Tipo: geral, nível 4+
+1|P|Salvaguarda|+1 em um atributo e proficiência na salvaguarda dele`),
+D('Duelista Defensivo/Defensive Duelist',`
+Tipo: geral, nível 4+, AGI 13+
+1|A|Aparar|Reação: soma Prof. à CA contra um ataque corpo a corpo`),
+D('Mestre em Armas Grandes/Great Weapon Master',`
+Tipo: geral, nível 4+, FOR 13+
+1|P|Golpe Devastador|Dano extra = Prof. com arma pesada; ataque extra ao abater ou crítico`),
+D('Atirador Preciso/Sharpshooter',`
+Tipo: geral, nível 4+, AGI 13+
+1|P|Tiro Certeiro|Ignora cobertura parcial; sem desvantagem a longa distância`),
+D('Mestre de Escudo/Shield Master',`
+Tipo: geral, nível 4+
+1|A|Empurrão|Empurra com o escudo; reação para salvaguarda de AGI`),
+D('Sentinela/Sentinel',`
+Tipo: geral, nível 4+, FOR ou AGI 13+
+1|P|Guardião|Ataque de oportunidade para quem ataca aliado; acerto zera deslocamento`),
+D('Mestre de Armas de Haste/Polearm Master',`
+Tipo: geral, nível 4+, FOR ou AGI 13+
+1|A|Golpe com a Haste|Ataque bônus d4 e oportunidade ao entrar no alcance`),
+D('Observador/Observant',`
+Tipo: geral, nível 4+
+1|P|Atenção|+1 INT ou SAB; proficiência em Intuição, Investigação ou Percepção`),
+D('Líder Inspirador/Inspiring Leader',`
+Tipo: geral, nível 4+, SAB ou CAR 13+
+1|A|Discurso|PV temporários = nível + modificador a até 6 criaturas`),
+D('Conjurador Ritual/Ritual Caster',`
+Tipo: geral, nível 4+
+1|A|Rituais|Aprende rituais de uma lista; conjura sem gastar espaço`),
+D('Durável/Durable',`
+Tipo: geral, nível 4+
+1|P|Cura Extra|+1 CON; dados de vida curam no mínimo 2 × mod. CON`));
+BASE.raca.push(
+D('Aasimar',`
+Corpo: Médio, deslocamento 9 m
+Sentidos: visão no escuro 18 m
+1|P|Resistência Celestial|Resistência a necrótico e radiante
+1|A|Mãos Curativas|Cura Prof. d4 em uma criatura, 1 vez por descanso longo`),
+D('Genasi',`
+Corpo: Médio, deslocamento 9 m
+1|A|Herança Elemental|Ar, Terra, Fogo ou Água, com resistência e magias do elemento`),
+D('Firbolg',`
+Corpo: Médio, deslocamento 9 m
+1|A|Magia Firbolg|Detect Magic e Disguise Self; Furtividade Poderosa`),
+D('Tabaxi',`
+Corpo: Médio, deslocamento 9 m, escalada 6 m
+Sentidos: visão no escuro 18 m
+1|A|Agilidade Felina|Dobra o deslocamento por um turno, depois precisa esperar`),
+D('Kenku',`
+Corpo: Médio, deslocamento 9 m
+1|P|Imitação|Copia sons e vozes ouvidos; proficiência em 2 perícias`),
+D('Tritão/Triton',`
+Corpo: Médio, deslocamento 9 m, natação 9 m
+1|P|Anfíbio|Respira ar e água; resistência a frio`),
+D('Tortle',`
+Corpo: Médio, deslocamento 9 m
+1|P|Casco|CA natural 17, sem somar AGI; Prender o Fôlego 1 h`),
+D('Homem-Lagarto/Lizardfolk',`
+Corpo: Médio, deslocamento 9 m, natação 9 m
+1|P|Mordida e Casco|Mordida d6; CA natural 13 + AGI`),
+D('Goblin',`
+Corpo: Pequeno, deslocamento 9 m
+Sentidos: visão no escuro 18 m
+1|A|Fuga Ágil|Ação bônus: Desengajar ou Esconder`),
+D('Hobgoblin',`
+Corpo: Médio, deslocamento 9 m
+Sentidos: visão no escuro 18 m
+1|A|Saber Marcial|Proficiência em 2 armas ou armaduras; Prestígio Marcial`),
+D('Bugbear',`
+Corpo: Médio, deslocamento 9 m
+Sentidos: visão no escuro 18 m
+1|P|Braços Longos|Alcance de 3 m em ataques corpo a corpo; Furtividade Poderosa`),
+D('Kobold',`
+Corpo: Pequeno, deslocamento 9 m
+Sentidos: visão no escuro 18 m
+1|P|Tática de Matilha|Vantagem com aliado a 1,5 m do alvo`),
+D('Yuan-ti Puro-Sangue/Yuan-ti Pureblood',`
+Corpo: Médio, deslocamento 9 m
+Sentidos: visão no escuro 18 m
+1|P|Resistência à Magia|Vantagem em salvaguardas contra magias; imune a veneno`),
+D('Aarakocra',`
+Corpo: Médio, deslocamento 7,5 m, voo 15 m
+1|P|Garras|Ataque desarmado d4 cortante`),
+D('Changeling/Metamorfo',`
+Corpo: Médio, deslocamento 9 m
+1|A|Mudar de Aparência|Muda de rosto e voz como ação`));
+BASE.raca.push(
+D('Githyanki',`
+Atributos: +2 FOR, +1 INT
+Corpo: Médio, deslocamento 9 m
+1|A|Psônica Gith|Mage Hand; Jump (nv 3); Misty Step (nv 5)
+1|P|Treino Marcial|Armaduras leves e médias; armas curtas e longas`),
+D('Githzerai',`
+Atributos: +2 SAB, +1 INT
+Corpo: Médio, deslocamento 9 m
+1|P|Defesa Monástica|CA 10 + AGI + SAB sem armadura
+1|A|Psônica Gith|Mage Hand; Shield (nv 3); Detect Thoughts (nv 5)`),
+D('Minotauro/Minotaur',`
+Atributos: +2 FOR, +1 CON
+Corpo: Médio, deslocamento 9 m
+1|A|Chifres|Ataque desarmado d10 perfurante; Cabeçada ao Disparar
+1|P|Intimidação|Proficiência em Intimidação`),
+D('Centauro/Centaur',`
+Atributos: +2 FOR, +1 SAB
+Corpo: Médio, deslocamento 12 m
+1|P|Carga|Ataque bônus de cascos após mover 9 m
+1|P|Corpo Híbrido|Conta como criatura Grande para carga e escalada`),
+D('Sátiro/Satyr',`
+Atributos: +2 CAR, +1 AGI
+Corpo: Médio, deslocamento 9 m
+1|P|Resistência à Magia|Vantagem em salvaguardas contra magias
+1|P|Marteladas|Ataque desarmado com a cabeça d4`),
+D('Loxodon',`
+Atributos: +2 CON, +1 SAB
+Corpo: Médio, deslocamento 9 m
+1|P|Pele Natural|CA 12 + CON sem armadura
+1|P|Tromba|Alcança 1,5 m; levanta pesos; audição e olfato aguçados`),
+D('Vedalken',`
+Atributos: +2 INT, +1 SAB
+Corpo: Médio, deslocamento 9 m
+1|P|Mente Calma|Vantagem em salvaguardas de INT, SAB e CAR
+1|P|Mente Livre|Proficiência em 1 perícia e 1 ferramenta`),
+D('Leonin/Leonino',`
+Atributos: +2 CON, +1 FOR
+Corpo: Médio, deslocamento 10,5 m
+Sentidos: visão no escuro 18 m
+1|P|Garras|Ataque desarmado d4 cortante
+1|A|Rugido Amedrontador|Amedronta criaturas em 3 m`),
+D('Shifter/Metamórfico',`
+Atributos: +1 AGI mais um por linhagem
+Corpo: Médio, deslocamento 9 m
+Sentidos: visão no escuro 18 m
+1|A|Transformar|Ação bônus: traços animais e PV temporários por 1 min`),
+D('Warforged/Forjado/Construto',`
+Atributos: +2 CON, +1 à escolha
+Corpo: Médio, deslocamento 9 m
+1|P|Corpo Composto|Imune a doença; vantagem contra veneno; não dorme
+1|P|Placas|+1 CA`),
+D('Kalashtar',`
+Atributos: +2 SAB, +1 CAR
+Corpo: Médio, deslocamento 9 m
+1|P|Mente Dupla|Vantagem em salvaguardas de SAB
+1|A|Ligação Psíquica|Telepatia limitada a 9 m x nível`),
+D('Harengon',`
+Corpo: Médio ou Pequeno, deslocamento 9 m
+1|P|Reflexos de Lebre|Soma Prof. na iniciativa
+1|A|Salto de Coelho|Ação bônus: salta 3 m sem gastar deslocamento`),
+D('Fada/Fairy',`
+Corpo: Pequeno, deslocamento 9 m
+1|P|Voo|Voo igual ao deslocamento
+1|A|Magia Feérica|Druidcraft; Faerie Fire e Enlarge/Reduce 1 vez cada`),
+D('Owlin/Corujão',`
+Corpo: Pequeno ou Médio, deslocamento 9 m
+Sentidos: visão no escuro 36 m
+1|P|Voo|Voo silencioso igual ao deslocamento
+1|P|Furtivo|Proficiência em Furtividade`),
+D('Plasmoide/Plasmoid',`
+Corpo: Médio ou Pequeno, deslocamento 9 m
+Sentidos: visão no escuro 18 m
+1|P|Resistências|Ácido e veneno
+1|A|Forma Amorfa|Passa por espaços de 2,5 cm; estica o braço`),
+D('Autognomo/Autognome',`
+Corpo: Pequeno, deslocamento 9 m
+1|P|Armadura Embutida|CA 13 + AGI sem armadura
+1|P|Corpo Mecânico|Vantagem contra doença e veneno`),
+D('Dhampiro/Dhampir',`
+Corpo: Médio ou Pequeno, deslocamento 9 m
+Sentidos: visão no escuro 18 m
+1|A|Mordida Vampírica|Mordida d4 necrótica que cura
+1|P|Aranha Escaladora|Escalada igual ao deslocamento`),
+D('Sangue-Bruxo/Hexblood',`
+Corpo: Médio ou Pequeno, deslocamento 9 m
+Sentidos: visão no escuro 18 m
+1|A|Praga Mágica|Hex 1 vez por descanso longo
+1|P|Olhar Maldito|Vantagem ao resistir a feitiços`),
+D('Renascido/Reborn',`
+Corpo: Médio ou Pequeno, deslocamento 9 m
+1|P|Natureza Imortal|Não precisa respirar, comer, beber ou dormir
+1|P|Vida Passada|Soma 1d6 em teste de perícia ou ferramenta`),
+D('Verdan',`
+Corpo: Médio ou Pequeno, deslocamento 9 m
+1|P|Telepatia|Comunica-se com criaturas próximas
+1|P|Transformação Persuasiva|Aprendeu com contato com humanos`),
+D('Grung',`
+Corpo: Pequeno, deslocamento 7,5 m, escalada 7,5 m
+1|P|Veneno|Imune a veneno; pele venenosa
+1|P|Anfíbio|Respira ar e água; salta bem`),
+D('Eladrin',`
+Corpo: Médio, deslocamento 9 m
+Sentidos: visão no escuro 18 m
+1|A|Passo Feérico|Teletransporta 9 m; efeito muda com a estação`),
+D('Elfo Marinho/Sea Elf',`
+Corpo: Médio, deslocamento 9 m, natação 9 m
+Sentidos: visão no escuro 18 m
+1|P|Filho do Mar|Respira água; fala com animais marinhos`),
+D('Shadar-kai',`
+Corpo: Médio, deslocamento 9 m
+Sentidos: visão no escuro 18 m
+1|P|Resistência Necrótica|Resistência a dano necrótico
+1|A|Bênção da Rainha Corvo|Teletransporta 9 m, uso por descanso longo`),
+D('Duergar',`
+Corpo: Médio, deslocamento 7,5 m
+Sentidos: visão no escuro 36 m
+1|A|Magia Duergar|Enlarge e Invisibility 1 vez cada, no nv 3`),
+D('Gnomo das Profundezas/Deep Gnome/Svirfneblin',`
+Corpo: Pequeno, deslocamento 7,5 m
+Sentidos: visão no escuro 36 m
+1|P|Camuflagem de Pedra|Vantagem em Furtividade em terreno rochoso`),
+D('Giff',`
+Corpo: Médio, deslocamento 9 m
+1|P|Mestre de Armas de Fogo|Proficiência com armas de fogo
+1|P|Constituição Hipopotâmica|Carrega e empurra como um tamanho maior`),
+D('Hadozee',`
+Corpo: Médio, deslocamento 9 m, escalada 9 m
+1|A|Planar|Reduz dano de queda e plana 1,5 m por 3 m caidos
+1|P|Esquiva|Reage a dano reduzindo-o`),
+D('Thri-kreen',`
+Corpo: Médio, deslocamento 9 m
+Sentidos: visão no escuro 18 m
+1|P|Carapaça Camaleão|Muda de cor e ganha vantagem em Furtividade
+1|P|Braços Secundários|Dois braços extras para objetos leves
+1|P|Sem Sono|Não precisa dormir`));
+BASE.talento.push(
+D('Ator/Actor',`
+Tipo: geral, nível 4+
+Atributos: +1 CAR
+1|A|Mimetismo|Imita vozes e sons ouvidos; vantagem em Enganação e Atuação ao se passar por outro`),
+D('Carregador/Charger',`
+Tipo: geral, nível 4+
+1|A|Investida|Após Disparar, ataque ou empurrão extra com dano bônus`),
+D('Cozinheiro/Chef',`
+Tipo: geral, nível 4+
+Atributos: +1 CON ou SAB
+1|A|Refeições|Prepara comida que cura PV e dá PV temporários no descanso`),
+D('Especialista em Besta/Crossbow Expert',`
+Tipo: geral, nível 4+, AGI 13+
+1|P|Perícia com Bestas|Ignora Recarga; sem desvantagem a 1,5 m; ataque extra com besta de mão`),
+D('Esmagador/Crusher',`
+Tipo: geral, nível 4+
+Atributos: +1 FOR ou CON
+1|P|Golpe Esmagador|Empurra 1,5 m e vantagem para o próximo ataque contra o alvo`),
+D('Perfurador/Piercer',`
+Tipo: geral, nível 4+
+Atributos: +1 FOR ou AGI
+1|P|Perfurar|Re-rola dano perfurante; mais dano em crítico`),
+D('Cortador/Slasher',`
+Tipo: geral, nível 4+
+Atributos: +1 FOR ou AGI
+1|P|Talho|Reduz deslocamento do alvo; desvantagem no próximo ataque dele em crítico`),
+D('Duplo Empunhar/Dual Wielder',`
+Tipo: geral, nível 4+
+1|P|Duas Armas|Usa armas não Leves em cada mão; saca duas de uma vez`),
+D('Adepto Elemental/Elemental Adept',`
+Tipo: geral, nível 4+, Conjuração
+1|P|Elemento|Magias ignoram resistência e tratam 1 como 2 no dano de um elemento`),
+D('Tocado pelas Fadas/Fey-Touched',`
+Tipo: geral, nível 4+
+Atributos: +1 INT, SAB ou CAR
+1|A|Magias|Misty Step e uma magia de adivinhação ou encantamento 1 vez por descanso`),
+D('Tocado pelas Sombras/Shadow-Touched',`
+Tipo: geral, nível 4+
+Atributos: +1 INT, SAB ou CAR
+1|A|Magias|Invisibility e uma magia de ilusão ou necromancia 1 vez por descanso`),
+D('Armadura Leve/Lightly Armored',`
+Tipo: geral, nível 4+
+1|P|Treino|Armadura leve e escudos; +1 FOR ou AGI`),
+D('Armadura Média/Moderately Armored',`
+Tipo: geral, nível 4+, armadura leve
+1|P|Treino|Armadura média e escudos; +1 FOR ou AGI`),
+D('Armadura Pesada/Heavily Armored',`
+Tipo: geral, nível 4+, armadura média
+1|P|Treino|Armadura pesada; +1 FOR ou CON`),
+D('Mestre em Armadura Média/Medium Armor Master',`
+Tipo: geral, nível 4+, armadura média
+1|P|Melhoria|Soma até +3 de AGI na CA com armadura média; sem desvantagem em Furtividade`),
+D('Mestre em Armadura Pesada/Heavy Armor Master',`
+Tipo: geral, nível 4+, armadura pesada
+1|P|Redução|Reduz dano concussivo, perfurante e cortante em 3 com armadura pesada`),
+D('Mente Aguçada/Keen Mind',`
+Tipo: geral, nível 4+
+Atributos: +1 INT
+1|P|Memória|Sabe o norte e a hora; lembra tudo do último mês`),
+D('Matador de Magos/Mage Slayer',`
+Tipo: geral, nível 4+
+1|A|Golpe Antimagia|Reação: ataca quem conjura a 1,5 m; vantagem em salvaguardas contra magias de perto`),
+D('Treino com Armas Marciais/Martial Weapon Training',`
+Tipo: geral, nível 4+
+Atributos: +1 FOR ou AGI
+1|P|Treino|Proficiência com armas marciais`),
+D('Combatente Montado/Mounted Combatant',`
+Tipo: geral, nível 4+
+1|P|Montaria|Vantagem contra criaturas menores; protege a montaria`),
+D('Envenenador/Poisoner',`
+Tipo: geral, nível 4+
+1|P|Veneno|Ignora resistência a veneno; cria venenos potentes`),
+D('Especialista em Perícias/Skill Expert',`
+Tipo: geral, nível 4+
+Atributos: +1 em um
+1|P|Perícias|1 perícia nova e especialização em outra`),
+D('Furtivo/Skulker',`
+Tipo: geral, nível 4+, AGI 13+
+1|P|Sombras|Esconde-se em penumbra e atirando; sem revelar ao errar`),
+D('Veloz/Speedy',`
+Tipo: geral, nível 4+, AGI ou CON 13+
+1|P|Pés Ligeiros|+3 m de deslocamento; ignora terreno difícil ao correr`),
+D('Atirador de Magias/Spell Sniper',`
+Tipo: geral, nível 4+, Conjuração
+1|P|Alcance|Dobra o alcance das magias com ataque e ignora cobertura`),
+D('Telecinético/Telekinetic',`
+Tipo: geral, nível 4+
+Atributos: +1 INT, SAB ou CAR
+1|A|Telecinese|Mage Hand maior; empurra criatura 1,5 m`),
+D('Telepático/Telepathic',`
+Tipo: geral, nível 4+
+Atributos: +1 INT, SAB ou CAR
+1|A|Telepatia|Fala mentalmente a 18 m; Detect Thoughts 1 vez por descanso`),
+D('Conjurador de Guerra/War Caster',`
+Tipo: geral, nível 4+, Conjuração
+1|P|Concentração|Vantagem para manter concentração; conjura como reação de oportunidade`),
+D('Mestre de Armas/Weapon Master',`
+Tipo: geral, nível 4+
+Atributos: +1 FOR ou AGI
+1|P|Maestria|Ganha maestria em armas adicionais`),
+D('Combate às Cegas/Blind Fighting',`
+Tipo: estilo de luta
+1|P|Visão Cega|Percebe criaturas a 3 m mesmo sem ver`),
+D('Duelo/Dueling',`
+Tipo: estilo de luta
+1|P|Duelo|+2 de dano com arma de uma mão e outra livre`),
+D('Interceptação/Interception',`
+Tipo: estilo de luta
+1|A|Interceptar|Reação: reduz dano em aliado a 3 m com arma ou escudo`),
+D('Proteção/Protection',`
+Tipo: estilo de luta
+1|A|Proteger|Reação: impõe desvantagem a ataque contra aliado com escudo`),
+D('Combate com Armas de Arremesso/Thrown Weapon Fighting',`
+Tipo: estilo de luta
+1|P|Arremesso|Saca como parte do ataque; +2 de dano em armas de arremesso`),
+D('Combate Desarmado/Unarmed Fighting',`
+Tipo: estilo de luta
+1|P|Punhos|Golpe d6 ou d8 e causa 1d4 em agarrado`),
+D('Dádiva da Habilidade/Boon of Skill',`
+Tipo: dádiva épica, nível 19+
+Atributos: +1 em um (máx. 30)
+1|P|Proficiência Total|Proficiência em todas as perícias`),
+D('Dádiva da Velocidade/Boon of Speed',`
+Tipo: dádiva épica, nível 19+
+Atributos: +1 em um (máx. 30)
+1|P|Velocidade|+9 m de deslocamento; Disparar como ação bônus`),
+D('Dádiva da Resistência a Energia/Boon of Energy Resistance',`
+Tipo: dádiva épica, nível 19+
+Atributos: +1 em um (máx. 30)
+1|P|Resistências|Resistência a 2 tipos de energia`),
+D('Dádiva da Fortitude/Boon of Fortitude',`
+Tipo: dádiva épica, nível 19+
+Atributos: +1 em um (máx. 30)
+1|P|Vigor|+40 PV máximos`),
+D('Dádiva da Recuperação/Boon of Recovery',`
+Tipo: dádiva épica, nível 19+
+Atributos: +1 em um (máx. 30)
+1|A|Recuperar|Cura metade dos PV máximos 1 vez por descanso longo`),
+D('Delver de Masmorras/Dungeon Delver',`
+Tipo: geral (2014)
+1|P|Explorador|Acha portas secretas e resiste a armadilhas`),
+D('Linguista/Linguist',`
+Tipo: geral (2014)
+Atributos: +1 INT
+1|P|Idiomas|3 idiomas novos e criação de cifras`),
+D('Adepto Marcial/Martial Adept',`
+Tipo: geral (2014)
+1|A|Manobras|2 manobras e 1 dado de superioridade (d6)`),
+D('Móvel/Mobile',`
+Tipo: geral (2014)
+1|P|Mobilidade|+3 m de deslocamento; sem ataque de oportunidade de quem você atacou`),
+D('Adepto Arcano/Eldritch Adept',`
+Tipo: geral (Tasha)
+1|A|Invocação|1 invocação mística de Bruxo`),
+D('Adepto de Metamagia/Metamagic Adept',`
+Tipo: geral (Tasha)
+1|A|Metamagia|2 opções e 2 pontos de feitiçaria`),
+D('Iniciado em Artífice/Artificer Initiate',`
+Tipo: geral (Tasha)
+1|A|Magias|1 truque e 1 magia de Artífice; ferramentas`),
+D('Iniciado em Combate/Fighting Initiate',`
+Tipo: geral (Tasha)
+1|P|Estilo|Um estilo de luta à escolha`),
+D('Artilheiro/Gunner',`
+Tipo: geral (Tasha)
+Atributos: +1 AGI
+1|P|Armas de Fogo|Proficiência e ignora Recarga`),
+D('Precisão Élfica/Elven Accuracy',`
+Tipo: geral (Xanathar), elfo
+1|P|Precisão|Re-rola um dado com vantagem em ataques de AGI`),
+D('Fortitude Anã/Dwarven Fortitude',`
+Tipo: geral (Xanathar), anão
+1|A|Dado de Vida|Usa um dado de vida ao Esquivar`),
+D('Fúria Orc/Orcish Fury',`
+Tipo: geral (Xanathar), meio-orc ou orc
+1|P|Dados Extras|+1 dado de dano em um ataque com arma`),
+D('Segunda Chance/Second Chance',`
+Tipo: geral (Xanathar), halfling
+1|A|Re-rolagem|Reação: faz o atacante rolar de novo`),
+D('Prodígio/Prodigy',`
+Tipo: geral (Xanathar)
+1|P|Perícia|1 perícia, 1 ferramenta e 1 idioma`));
+BASE.antecedente.push(
+D('Herói do Povo/Folk Hero',`
+Perícias: Adestrar Animais e Sobrevivência
+Ferramentas: ferramentas de artesão e veículos terrestres
+1|P|Hospitalidade Rústica|Abrigo e proteção entre gente comum`),
+D('Artesão de Guilda/Guild Artisan',`
+Perícias: Intuição e Persuasão
+Ferramentas: um tipo de ferramenta de artesão
+1|P|Membro da Guilda|Apoio e hospedagem da guilda`),
+D('Forasteiro/Outlander',`
+Perícias: Atletismo e Sobrevivência
+Ferramentas: um instrumento musical
+1|P|Andarilho|Memória de mapas e acha comida`),
+D('Órfão/Urchin',`
+Perícias: Prestidigitação e Furtividade
+Ferramentas: kit de disfarce e ferramentas de ladrão
+1|P|Segredos da Cidade|Atravessa a cidade com rapidez`),
+D('Guarda da Cidade/City Watch',`
+Perícias: Atletismo e Intuição
+1|P|Olhos da Cidade|Contatos na guarda local`),
+D('Estudioso Enclausurado/Cloistered Scholar',`
+Perícias: História e uma de Arcanismo, Natureza ou Religião
+1|P|Biblioteca|Acesso a bibliotecas`),
+D('Cortesão/Courtier',`
+Perícias: Intuição e Persuasão
+1|P|Acesso à Corte|Conhece intrigas e cargos`),
+D('Agente de Facção/Faction Agent',`
+Perícias: Intuição e uma de INT, SAB ou CAR
+1|P|Apoio da Facção|Rede secreta de aliados`),
+D('Viajante Distante/Far Traveler',`
+Perícias: Intuição e Percepção
+1|P|Visitante Curioso|Atrai curiosidade e hospitalidade`),
+D('Herdeiro/Inheritor',`
+Perícias: Sobrevivência e uma de Arcanismo, História ou Religião
+1|P|Herança|Recebe um item de família`),
+D('Cavaleiro da Ordem/Knight of the Order',`
+Perícias: Persuasão e uma de Arcanismo, História, Natureza ou Religião
+1|P|Ordem|Apoio de cavaleiros da mesma ordem`),
+D('Veterano Mercenário/Mercenary Veteran',`
+Perícias: Atletismo e Persuasão
+1|P|Vida Mercenária|Contatos em companhias de armas`),
+D('Caçador de Recompensas Urbano/Urban Bounty Hunter',`
+Perícias: duas entre Enganação, Intuição, Persuasão e Furtividade
+1|P|Contatos|Informantes na cidade`),
+D('Gladiador/Gladiator',`
+Perícias: Acrobacia e Atuação
+Ferramentas: um instrumento musical
+1|P|Por Popular Demanda|Fama nas arenas`),
+D('Pirata/Pirate',`
+Perícias: Atletismo e Percepção
+Ferramentas: veículos aquáticos
+1|P|Má Reputação|Intimida e recebe comida e bebida em portos`));
+BASE.classe.forEach(c=>c.linhas.push('4|P|Aumento de Atributo ou talento|Níveis 4, 8, 12 e 16 (Guerreiro também 6 e 14; Ladino também 10)','19|P|Dádiva Épica|Um talento épico ou outro permitido'));
+BASE.raca2014=[
+D('Anão/Anã/Dwarf',`
+Atributos: +2 CON
+Corpo: Médio, deslocamento 7,5 m (armadura pesada não reduz)
+Resistências: veneno; vantagem em salvaguardas contra veneno
+Sentidos: visão no escuro 18 m
+Acostumado com: machado de batalha, machadinha, martelo leve e de guerra; 1 ferramenta (ferreiro, cervejeiro ou pedreiro)
+Idiomas: Comum e Anão
+1|P|Especialização em Rochas|Prof. dobrada em História sobre trabalhos em pedra
+Sub-raça: Anão da Colina ou Anão da Montanha (cada um tem a sua ficha)`),
+D('Anão da Colina/Hill Dwarf',`
+Atributos: +2 CON e +1 SAB
+Corpo: Médio, deslocamento 7,5 m (armadura pesada não reduz)
+Resistências: veneno; vantagem em salvaguardas contra veneno
+Sentidos: visão no escuro 18 m
+Acostumado com: machado de batalha, machadinha, martelo leve e de guerra; 1 ferramenta (ferreiro, cervejeiro ou pedreiro)
+Idiomas: Comum e Anão
+1|P|Especialização em Rochas|Prof. dobrada em História sobre trabalhos em pedra
+1|P|Tenacidade Anã|+1 PV máximo e +1 a cada nível`),
+D('Anão da Montanha/Mountain Dwarf',`
+Atributos: +2 CON e +2 FOR
+Corpo: Médio, deslocamento 7,5 m (armadura pesada não reduz)
+Resistências: veneno; vantagem em salvaguardas contra veneno
+Sentidos: visão no escuro 18 m
+Acostumado com: machado de batalha, machadinha, martelo leve e de guerra; 1 ferramenta (ferreiro, cervejeiro ou pedreiro); armaduras leves e médias
+Idiomas: Comum e Anão
+1|P|Especialização em Rochas|Prof. dobrada em História sobre trabalhos em pedra`),
+D('Elfo/Elfa/Elf',`
+Atributos: +2 AGI
+Corpo: Médio, deslocamento 9 m
+Resistências: vantagem contra enfeitiçado; magia não o adormece
+Sentidos: visão no escuro 18 m
+Acostumado com: Percepção
+Idiomas: Comum e Élfico
+1|P|Transe|4 horas de meditação valem 8 de sono
+Sub-raça: Alto Elfo, Elfo da Floresta ou Drow (cada um tem a sua ficha)`),
+D('Alto Elfo/High Elf',`
+Atributos: +2 AGI e +1 INT
+Corpo: Médio, deslocamento 9 m
+Resistências: vantagem contra enfeitiçado; magia não o adormece
+Sentidos: visão no escuro 18 m
+Acostumado com: Percepção; espadas longa e curta, arcos curto e longo
+Idiomas: Comum, Élfico e +1
+1|P|Transe|4 horas de meditação valem 8 de sono
+1|A|Truque|1 truque de Mago, usando INT`),
+D('Elfo da Floresta/Elfo Silvestre/Wood Elf',`
+Atributos: +2 AGI e +1 SAB
+Corpo: Médio, deslocamento 10,5 m
+Resistências: vantagem contra enfeitiçado; magia não o adormece
+Sentidos: visão no escuro 18 m
+Acostumado com: Percepção; espadas longa e curta, arcos curto e longo
+Idiomas: Comum e Élfico
+1|P|Transe|4 horas de meditação valem 8 de sono
+1|A|Máscara da Natureza|Esconde-se mesmo pouco encoberto por fenômenos naturais`),
+D('Drow/Elfo Negro/Dark Elf',`
+Atributos: +2 AGI e +1 CAR
+Corpo: Médio, deslocamento 9 m
+Resistências: vantagem contra enfeitiçado; magia não o adormece
+Sentidos: visão no escuro superior 36 m
+Acostumado com: Percepção; rapieira, espada curta e besta de mão
+Idiomas: Comum e Élfico
+1|P|Transe|4 horas de meditação valem 8 de sono
+1|P|Sensibilidade à Luz Solar|Desvantagem em ataques e Percepção (visão) sob luz solar
+1|A|Magia Drow|Dancing Lights; Faerie Fire (nv 3); Darkness (nv 5), usando CAR`),
+D('Halfling/Pequenino',`
+Atributos: +2 AGI
+Corpo: Pequeno, deslocamento 7,5 m
+Resistências: vantagem contra amedrontado
+Idiomas: Comum e Halfling
+1|P|Sorte|Rola de novo um 1 em ataque, teste ou salvaguarda
+1|P|Agilidade|Atravessa o espaço de criaturas maiores
+Sub-raça: Pés Leves ou Robusto (cada um tem a sua ficha)`),
+D('Halfling Pés Leves/Pequenino Pés Leves/Lightfoot',`
+Atributos: +2 AGI e +1 CAR
+Corpo: Pequeno, deslocamento 7,5 m
+Resistências: vantagem contra amedrontado
+Idiomas: Comum e Halfling
+1|P|Sorte|Rola de novo um 1 em ataque, teste ou salvaguarda
+1|P|Agilidade|Atravessa o espaço de criaturas maiores
+1|A|Furtividade Natural|Esconde-se atrás de criatura maior`),
+D('Halfling Robusto/Pequenino Robusto/Stout',`
+Atributos: +2 AGI e +1 CON
+Corpo: Pequeno, deslocamento 7,5 m
+Resistências: vantagem contra amedrontado; resistência e vantagem contra veneno
+Idiomas: Comum e Halfling
+1|P|Sorte|Rola de novo um 1 em ataque, teste ou salvaguarda
+1|P|Agilidade|Atravessa o espaço de criaturas maiores`),
+D('Humano/Humana/Human',`
+Atributos: +1 em todos. Variante opcional: +1 em dois, 1 perícia e 1 talento
+Corpo: Médio, deslocamento 9 m
+Idiomas: Comum e +1`),
+D('Draconato/Dragonborn',`
+Atributos: +2 FOR e +1 CAR
+Corpo: Médio, deslocamento 9 m
+Resistências: ao dano do ancestral: ácido (negro, cobre), elétrico (azul, bronze), fogo (latão, ouro, vermelho), veneno (verde) ou frio (prata, branco)
+Idiomas: Comum e Dracônico
+1|A|Sopro|Linha de 9 m (negro, azul, latão, bronze, cobre) ou cone de 4,5 m (demais). Salvaguarda de AGI, ou CON para verde, prata e branco. CD 8 + CON + Prof. 2d6 (3d6 nv 6, 4d6 nv 11, 5d6 nv 16). 1 vez por descanso curto ou longo`),
+D('Gnomo/Gnoma/Gnome',`
+Atributos: +2 INT
+Corpo: Pequeno, deslocamento 7,5 m
+Resistências: vantagem em salvaguardas de INT, SAB e CAR contra magia
+Sentidos: visão no escuro 18 m
+Idiomas: Comum e Gnômico
+Sub-raça: Gnomo da Floresta ou Gnomo das Rochas (cada um tem a sua ficha)`),
+D('Gnomo da Floresta/Forest Gnome',`
+Atributos: +2 INT e +1 AGI
+Corpo: Pequeno, deslocamento 7,5 m
+Resistências: vantagem em salvaguardas de INT, SAB e CAR contra magia
+Sentidos: visão no escuro 18 m
+Idiomas: Comum e Gnômico
+1|A|Ilusionista Nato|Truque Minor Illusion, usando INT
+1|A|Falar com Bestas Pequenas|Comunica ideias simples a bestas Pequenas ou menores`),
+D('Gnomo das Rochas/Rock Gnome',`
+Atributos: +2 INT e +1 CON
+Corpo: Pequeno, deslocamento 7,5 m
+Resistências: vantagem em salvaguardas de INT, SAB e CAR contra magia
+Sentidos: visão no escuro 18 m
+Idiomas: Comum e Gnômico
+Acostumado com: ferramentas de funileiro
+1|P|Conhecimento de Artífice|Prof. dobrada em História sobre itens mágicos, alquímicos e tecnológicos
+1|A|Engenhoqueiro|Cria até 3 engenhocas (CA 5, 1 PV) que duram 24 h`),
+D('Meio-Elfo/Meio-Elfa/Half-Elf',`
+Atributos: +2 CAR e +1 em outros dois
+Corpo: Médio, deslocamento 9 m
+Resistências: vantagem contra enfeitiçado; magia não o adormece
+Sentidos: visão no escuro 18 m
+Acostumado com: 2 perícias à escolha
+Idiomas: Comum, Élfico e +1`),
+D('Meio-Orc/Meia-Orc/Half-Orc',`
+Atributos: +2 FOR e +1 CON
+Corpo: Médio, deslocamento 9 m
+Sentidos: visão no escuro 18 m
+Acostumado com: Intimidação
+Idiomas: Comum e Orc
+1|P|Resistência Implacável|Fica com 1 PV em vez de 0, 1 vez por descanso longo
+1|P|Ataques Selvagens|No crítico corpo a corpo, +1 dado de dano da arma`),
+D('Tiefling/Tiferino/Tiferina',`
+Atributos: +2 CAR e +1 INT
+Corpo: Médio, deslocamento 9 m
+Resistências: fogo
+Sentidos: visão no escuro 18 m
+Idiomas: Comum e Infernal
+1|A|Legado Infernal|Truque Thaumaturgy
+3|A|Repreensão Infernal|Hellish Rebuke (2º círculo), 1 vez por descanso longo
+5|A|Escuridão|Darkness, 1 vez por descanso longo`)
+];
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\(.*?\)/g,'').replace(/[-’']/g,' ').replace(/\s+/g,' ').trim();
+const buscar=(lista,txt)=>(BASE[lista]||[]).find(d=>d.nomes.some(n=>norm(n)===norm(txt)));
+// devolve as fichas encontradas como [edição, dados]; raças podem ter 2024 e 2014
+const achar=(tipo,txt)=>[['2024',buscar(tipo,txt)],['2014',buscar(tipo+'2014',txt)]].filter(x=>x[1]);
+const partes=tipo=>{const v=$(tipo).value;return (tipo==='talento'?v.split(/[,;+\/]/):[v]).map(s=>s.trim()).filter(Boolean)};
+function marcar(){const mudo=!marcar.v;marcar.v=1;for(const t of ['classe','raca','talento','antecedente']){const p=partes(t),el=$(t),ok=p.length>0&&p.every(x=>achar(t,x).length);if(ok&&!el.classList.contains('ok')&&!mudo){el.classList.remove('pisca');void el.offsetWidth;el.classList.add('pisca')}el.classList.toggle('ok',ok)}}
+function verInfo(tipo){
+  const alvo=$('info'),p=partes(tipo),nv=f.nv||1;let h='';
+  for(const txt of p){
+    const fichas=achar(tipo,txt);
+    if(!fichas.length){h+=`<p>“${esc(txt)}” não foi encontrado.</p>`;continue}
+    for(const [ed,d] of fichas){
+    h+=`<h4>${d.nomes[0]}${tipo==='raca'?` (${ed})`:''}</h4>`;
+    const hab={A:[],P:[]};
+    for(const l of d.linhas){
+      const c=l.split('|');
+      if(c.length===4){const [n,t,nome,desc]=c;hab[t].push([+n,`<p class="${+n>nv?'fut':''}"><b>${+n>1?'Nv '+n+' · ':''}${nome}:</b> ${desc}</p>`])}
+      else{const i=l.indexOf(':');h+=`<p><b>${l.slice(0,i)}:</b>${l.slice(i+1)}</p>`}
+    }
+    for(const [t,titulo] of [['A','Habilidades ativas'],['P','Habilidades passivas']])
+      if(hab[t].length)h+=`<h3>${titulo}</h3>`+hab[t].sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('');
+    }
+  }
+  if(!p.length||p.some(x=>!achar(tipo,x).length))h+=`<p>Escreva um destes nomes no campo, em português ou inglês: ${[...new Set([...BASE[tipo],...(BASE[tipo+'2014']||[])].map(d=>d.nomes[0]))].join(', ')}.</p>`;
+  if(p.some(x=>achar(tipo,x).length))h+=`<small>${tipo==='classe'?'Habilidades esmaecidas são de níveis acima do seu. O nome entre parênteses é a subclasse. ':''}Resumo das regras básicas ${tipo==='raca'?'de 2024 e 2014':'de 2024'} do D&D Beyond (Wizards of the Coast).</small>`;
+  alvo.innerHTML=h;
+}
+for(const t of ['classe','raca','talento','antecedente'])$(t).addEventListener('input',marcar);
+marcar();
+</script>
+
+
+<style>
+#lista{position:fixed;inset:0;z-index:9;background:var(--bg);color:var(--fg);overflow:auto;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 24px max(16px,env(safe-area-inset-left))}
+#lista>div{max-width:520px;margin:0 auto}
+.barra{display:flex;justify-content:flex-end;gap:10px;margin:0 0 12px}#importar{background:var(--dados);border:3px solid var(--fg);color:#fff;font-size:24px;padding:6px 18px;min-height:52px}
+#criar{display:block;margin:0;background:#7a3a35;border:3px solid var(--fg);color:#fff;font-size:34px;padding:6px 28px;min-height:52px}
+.card{position:relative;display:flex;gap:10px;border:2px solid var(--fg);padding:7px;margin-bottom:10px;min-height:80px;cursor:pointer}
+.ci{flex:none;width:64px;height:72px;border:1.5px solid var(--fg);display:grid;place-items:center;text-align:center;font-size:15px;line-height:1.1;overflow:hidden}
+.ci img{width:100%;height:100%;object-fit:cover}.ci small{display:block;font-size:11px;margin-top:6px}
+.cf{flex:1;min-width:0;max-width:210px}.cf p{margin:0 0 6px;border-bottom:1px solid var(--fg);font-size:13px;height:16px;white-space:nowrap;overflow:hidden}
+.hx{position:absolute;right:8px;top:6px;width:34px;height:38px;display:grid}.hx svg{grid-area:1/1;width:100%;height:100%}
+.hx b{position:absolute;top:5px;left:0;right:0;text-align:center;font-size:17px}.hx i{position:absolute;bottom:5px;left:0;right:0;text-align:center;font-size:8px;font-style:normal}
+#troca button.op{display:block;width:100%;min-height:44px;margin-top:10px;border:1.5px solid var(--fg);border-radius:4px;font-size:17px}
+#troca button.op[hidden],#troca textarea[hidden],#troca label[hidden]{display:none}
+#troca textarea{box-sizing:border-box;width:100%;height:110px;margin-top:10px;padding:6px;resize:none;background:transparent;color:var(--fg);border:1.5px solid var(--fg);border-radius:4px;font:13px ui-monospace,Menlo,Consolas,monospace;font-weight:400;overflow:auto;word-break:break-all}
+#troca label{display:block;margin-top:10px;font-size:14px;font-weight:400}#troca input[type=checkbox]{width:auto;vertical-align:middle;margin-right:6px}
+#troca p{margin:8px 0 0;font-size:14px;font-weight:400;min-height:1.2em}
+.acoes{position:absolute;right:6px;bottom:6px;display:flex;gap:6px}.xp{color:#fff;background:var(--dados);border:1px solid var(--fg);font-size:14px;padding:5px 9px;min-height:32px}
+.ex{color:#e04040;background:#2a0f0f;border:1px solid #c33;font-size:14px;padding:5px 9px;min-height:32px}
+</style>
+<script>
+(function(){
+const L=$('lista'),C=$('cards');
+const ler=id=>{try{return JSON.parse(localStorage.getItem('ficha-dnd-'+id))||{}}catch(e){return{}}};
+const gravar=()=>{try{localStorage.setItem(IDX,JSON.stringify(fichas))}catch(e){}};
+const abrir=id=>{try{localStorage.setItem(ATUAL,id)}catch(e){}location.reload()};
+let pend=null;
+let modo='',trId=null;
+const DEF={nv:1,FOR:10,INT:10,SAB:10,CAR:10,AGI:10,CON:10};
+function enxuto(d){const o={};for(const k in d){const v=d[k];
+  if(v===''||v==null||DEF[k]===v||(v&&typeof v==='object'&&!Array.isArray(v)&&!Object.keys(v).length))continue;o[k]=v}return o}
+const paraB64=u=>{let b='';for(const x of u)b+=String.fromCharCode(x);return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const deB64=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');t+='='.repeat((4-t.length%4)%4);return Uint8Array.from(atob(t),c=>c.charCodeAt(0))};
+const fluxo=async(u,T)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new T('deflate-raw'))).arrayBuffer());
+async function cod(o){const j=JSON.stringify(o);
+  if(window.CompressionStream)return 'FDND2:'+paraB64(await fluxo(j,CompressionStream));
+  return 'FDND1:'+btoa(unescape(encodeURIComponent(j)))}
+async function decod(t){t=t.trim();
+  if(t.startsWith('FDND2:'))return JSON.parse(new TextDecoder().decode(await fluxo(deB64(t.slice(6).replace(/\s+/g,'')),DecompressionStream)));
+  if(t.startsWith('FDND1:'))return JSON.parse(decodeURIComponent(escape(atob(t.slice(6).replace(/\s+/g,'')))));
+  return JSON.parse(t)}
+const msg=t=>{$('trMsg').textContent=t};
+function abrirTroca(m,id){modo=m;trId=id;const e=m==='exp';
+  $('trTit').textContent=e?'Exportar ficha':'Importar ficha';
+  for(const k of ['trBaixar','trCopiar','trImgL'])$(k).hidden=!e;
+  for(const k of ['trArq','trColar','trCod'])$(k).hidden=e;
+  $('trCod').value='';$('trCod').readOnly=false;
+  msg(e?'Baixe um arquivo ou copie um código para colar em outro aparelho.':'Escolha o arquivo .json da ficha ou cole o código gerado em "Copiar código".');
+  $('troca').showModal()}
+$('trBaixar').onclick=()=>{const d=ler(trId),a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'ficha-dnd',versao:1,ficha:d})],{type:'application/json'}));
+  a.download=((d.nome||'ficha').replace(/[\/:*?"<>|]/g,'_').trim()||'ficha')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);msg('Arquivo baixado.')};
+$('trCopiar').onclick=async()=>{const d=enxuto(ler(trId));if(!$('trImg').checked)delete d.imagem
+  const c=await cod(d),t=$('trCod');t.hidden=false;t.readOnly=true;t.value=c;t.focus();t.select();
+  let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(e){try{ok=document.execCommand('copy')}catch(x){}}
+  msg(ok?'Código copiado ('+c.length+' caracteres). Cole em Importar no outro aparelho.':'Não deu para copiar sozinho: segure no texto acima e escolha Copiar.')};
+function adicionar(o){
+  if(o&&o.app==='ficha-dnd'&&o.ficha)o=o.ficha;
+  if(!o||typeof o!=='object'||Array.isArray(o))throw 0;
+  const id='c'+Date.now().toString(36);localStorage.setItem('ficha-dnd-'+id,JSON.stringify(o));
+  fichas.push(id);gravar();pend=null;desenhar();$('troca').close()}
+$('trArq').onclick=()=>$('arqImp').click();
+$('arqImp').onchange=e=>{const arq=e.target.files[0];e.target.value='';if(!arq)return;
+  const r=new FileReader();r.onload=async()=>{try{const t=String(r.result).trim();adicionar(await decod(t))}catch(x){msg('Arquivo inválido: não é uma ficha exportada.')}};
+  r.readAsText(arq)};
+$('trColar').onclick=async()=>{const t=$('trCod').value.trim();if(!t)return msg('Cole o código no campo acima.');
+  try{adicionar(await decod(t))}catch(x){msg('Código inválido. Confira se ele foi copiado por inteiro.')}};
+$('trFechar').onclick=()=>$('troca').close();
+fecharFora($('troca'));
+$('importar').onclick=()=>abrirTroca('imp');
+function desenhar(){
+  C.replaceChildren(...fichas.map(id=>{
+    const d=ler(id),c=document.createElement('div');
+    c.className='card';c.tabIndex=0;c.setAttribute('role','button');
+    c.innerHTML='<div class="ci"></div><div class="cf"><p></p><p></p><p></p></div><div class="hx"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M24 2 46 14.5V39.5L24 52 2 39.5V14.5Z M10 30H38" fill="none" stroke="#fff" stroke-width="2"/></svg><b></b><i>NV</i></div><div class="acoes"><button class="xp">Exportar</button><button class="ex">Excluir</button></div>';
+    const ci=c.querySelector('.ci');
+    if(d.imagem){const i=new Image();i.alt='Retrato';i.src=d.imagem;ci.append(i)}else ci.innerHTML='Imagem<small>Do<br>personagem</small>';
+    [[d.nome,'Nome'],[d.raca,'Raça'],[d.classe,'Classe']].forEach(([v,t],k)=>{const q=c.querySelectorAll('.cf p')[k];q.textContent=v||t;q.classList.toggle('vz',!v)});
+    c.querySelector('b').textContent=d.nv||1;
+    const ex=c.querySelector('.ex');
+    c.querySelector('.xp').onclick=e=>{e.stopPropagation();abrirTroca('exp',id)};
+    ex.onclick=e=>{e.stopPropagation();if(pend!==id){pend=id;desenhar();return}
+      try{localStorage.removeItem('ficha-dnd-'+id)}catch(x){}
+      fichas=fichas.filter(x=>x!==id);pend=null;gravar();desenhar()};
+    if(pend===id)ex.textContent='Confirmar';
+    c.onclick=()=>abrir(id);
+    c.onkeydown=e=>{if(e.key==='Enter'&&e.target===c)abrir(id)};
+    return c}));
+}
+$('criar').onclick=()=>{const id='c'+Date.now().toString(36);
+  try{localStorage.setItem('ficha-dnd-'+id,'{}')}catch(e){}
+  fichas.push(id);gravar();pend=null;desenhar()};
+$('voltar').onclick=()=>{try{localStorage.removeItem(ATUAL)}catch(e){}location.reload()};
+if(!atual){L.hidden=false;document.querySelector('.wrap').hidden=true;desenhar()}
+})();
+</script>
+<style>
+/* Negrito só onde destaca: rótulos, valores-chave e itens ativos; o resto fica normal */
+.sk{font-weight:400}.sk em,.sk b,.sk[aria-pressed=true] span{font-weight:700}
+#nome{font-weight:700}
+.grade button,.opcoes span,.res p,#conta,td{font-weight:400}
+.grade button[aria-pressed=true],.opcoes input:checked+span,td+td{font-weight:700}
+.cf p{font-weight:400}.cf p:first-child{font-weight:700}.cf p.vz{opacity:.45;font-weight:400}
+.ci small{font-weight:400}
+.sk{padding-right:calc(5*var(--u));border-bottom:1px solid rgb(255 255 255/.14)}
+.sk em{opacity:.6}.sk[aria-pressed=true] em{opacity:1}
+.sk span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.sk b{flex:none;width:calc(24*var(--u));text-align:right;font-variant-numeric:tabular-nums}
+</style>
+<style>
+.abas{display:flex;gap:6px;margin:10px 0 0}.abas button{flex:1;min-height:40px;border:1.5px solid var(--fg);font-weight:400}.abas button[aria-pressed=true]{background:var(--dados);font-weight:700}
+#cLista{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}#cLista button{min-height:44px;border:1.5px solid var(--fg);border-radius:4px;font-size:16px}
+#cVolta{margin-top:12px;min-height:36px;font-weight:400;text-decoration:underline}
+#cCorpo{font-weight:400;font-size:15px;line-height:1.35}#cCorpo h4{margin:12px 0 0;font-size:19px;text-align:center}#cCorpo p{margin:6px 0 0}
+</style>
+<dialog id="classes" class="dv" aria-labelledby="cTit"><h2 id="cTit">Classes</h2><div class="abas"><button id="aC" aria-pressed="true">Classes</button><button id="aS" aria-pressed="false">Subclasses</button></div><div id="cLista"></div><button id="cVolta" hidden>‹ Voltar</button><div id="cCorpo"></div></dialog>
+<script>
+(function(){
+const dlg=$('classes'),corpo=$('cCorpo'),lst=$('cLista'),volta=$('cVolta');
+const ATR=['FOR: acerto e dano corpo a corpo. CON: PV e CA sem armadura.','CAR: magias, Inspiração de Bardo e perícias sociais. AGI: CA e iniciativa.','CAR: magias e invocações. CON: PV e concentração.','SAB: magias, cura e Canalizar Divindade. CON e FOR: PV e armadura pesada.','SAB: magias e Forma Selvagem. CON: PV e concentração.','CAR: CD e ataque das magias e pontos de feitiçaria. CON: PV e concentração.','FOR ou AGI: ataque e dano. CON: PV e salvaguardas.','AGI: ataque furtivo, CA, furtividade e salvaguardas. INT: investigação.','INT: CD e ataque das magias e grimório. CON: PV e concentração. AGI: CA.','AGI e SAB: ataques, CA (10 + AGI + SAB) e CD dos golpes. CON: PV.','FOR e CAR: golpes, Destruição e auras. CON: PV.','AGI e SAB: ataque à distância, magias e perícias. CON: PV.'];
+const SUB=['Fúria com Frenesi: dano extra, imunidade a medo e retaliação. Foco em dano bruto.','Perícias extras, Palavras Cortantes e magias de qualquer lista. Suporte e controle.','PV temporários ao abater, sorte e resistência. Pacto focado em dano.','Cura melhorada e armadura pesada. Especializa o clérigo como curandeiro.','Magias do terreno e recuperação de espaços. Conjurador versátil.','Resiliência de dragão (PV e CA), resistência elemental e asas. Conjurador robusto.','Críticos mais frequentes e atleta notável. Luta simples e consistente.','Ações bônus para itens, escalada e furtividade suprema. Explorador e furtivo.','Magias de evocação poderosas que poupam aliados. Dano em área.','Manipula inimigos (empurra, derruba), cura a si e Palma Vibrante.','Arma sagrada e auras de proteção. O paladino clássico e protetor.','Dano extra e táticas contra hordas ou alvos únicos. Caçador versátil.'];
+let aba='C',sel=null,sub=null;
+const SUBS=[['Berserker','Coração Selvagem','Árvore do Mundo','Fanático'],['Conhecimento','Dança','Glamour','Valor'],['Ínfero','Arquifada','Celestial','Grande Antigo'],['Vida','Luz','Trapaça','Guerra'],['Terra','Lua','Mar','Estrelas'],['Dracônico','Aberrante','Mecânica','Magia Selvagem'],['Campeão','Mestre da Batalha','Cavaleiro Místico','Combatente Psíquico'],['Ladrão','Assassino','Trapaceiro Arcano','Lâmina da Alma'],['Evocador','Abjurador','Adivinhador','Ilusionista'],['Mão Aberta','Misericórdia','Elementos','Sombra'],['Devoção','Glória','Anciões','Vingança'],['Caçador','Mestre das Feras','Andarilho Feérico','Caçador das Sombras']];
+const SUBS14=[['Berserker','Guerreiro Totêmico','Guardião Ancestral','Arauto da Tempestade','Fanático','Fera','Magia Selvagem'],['Conhecimento','Valor','Glamour','Espadas','Sussurros','Criação','Eloquência'],['Ínfero','Arquifada','Grande Antigo','Celestial','Lâmina Maldita','Imortal','Gênio','Insondável','Morto-vivo'],['Vida','Luz','Trapaça','Guerra','Conhecimento','Natureza','Tempestade','Forja','Túmulo','Ordem','Paz','Crepúsculo'],['Terra','Lua','Estrelas','Sonhos','Pastor','Esporos','Fogo Selvagem'],['Dracônico','Magia Selvagem','Alma Divina','Magia das Sombras','Feitiçaria da Tempestade','Mente Aberrante','Alma Mecânica'],['Campeão','Mestre da Batalha','Cavaleiro Místico','Arqueiro Arcano','Cavaleiro','Samurai','Combatente Psíquico','Cavaleiro Rúnico','Cavaleiro Eco'],['Ladrão','Assassino','Trapaceiro Arcano','Mestre','Espadachim','Inquisidor','Batedor','Fantasma','Lâmina da Alma'],['Evocador','Abjurador','Adivinhador','Ilusionista','Conjurador','Encantador','Necromante','Transmutador','Cantor da Lâmina','Ordem dos Escribas','Mago de Guerra'],['Mão Aberta','Sombra','Quatro Elementos','Longa Morte','Kensei','Mestre Bêbado','Sol Radiante','Alma Astral'],['Devoção','Anciões','Vingança','Coroa','Conquista','Redenção','Glória','Vigilantes','Traidor Juramentado'],['Caçador','Mestre das Feras','Caçador das Sombras','Andarilho Feérico','Andarilho do Horizonte','Matador de Monstros','Guardião do Enxame','Guardião de Dracos']];
+const SUBD={"0|Magia Selvagem":"Nv 3 · Sentido Mágico e Surto de Magia Selvagem: efeito aleatório ao entrar na Fúria; Nv 6 · Reforço Mágico: ajuda aliado; Nv 10 · Reação Instável: efeito aleatório ao ser atingido; Nv 14 · Surto Controlado: escolhe o efeito","Guerreiro Totêmico":"Nv 3 · Conjuração Ritual e Espírito Animal: Urso, Águia ou Lobo; Nv 6 · Aspecto da Fera; Nv 10 · Andarilho Espiritual: Falar com a Natureza ritual; Nv 14 · Sintonia Totêmica","Guardião Ancestral":"Nv 3 · Guardiões Ancestrais: espíritos prejudicam alvos que atacam outros; Nv 6 · Escudo Espiritual: reduz dano a aliado; Nv 10 · Consultar os Espíritos: adivinhação; Nv 14 · Barragem Vingativa: devolve dano","Arauto da Tempestade":"Nv 3 · Aura de Tempestade: Deserto, Mar ou Tundra; Nv 6 · Alma da Tempestade; Nv 10 · Tempestade Protetora; Nv 14 · Tempestade Furiosa","Fera":"Nv 3 · Forma da Fera: Mordida, Garras ou Cauda; Nv 6 · Alma Bestial; Nv 10 · Fúria Infecciosa; Nv 14 · Chamar a Caça","Espadas":"Nv 3 · Proficiências Adicionais, Estilo de Luta e Floreios de Lâmina; Nv 6 · Ataque Extra; Nv 14 · Floreio Mestre","Sussurros":"Nv 3 · Lâminas Psíquicas e Palavras de Terror; Nv 6 · Manto de Sussurros; Nv 14 · Conhecimento das Sombras","Criação":"Nv 3 · Nota de Potencial e Performance de Criação; Nv 6 · Performance Animadora; Nv 14 · Criação Esplêndida","Eloquência":"Nv 3 · Língua de Prata e Inspiração Inabalável; Nv 6 · Palavras Inquietantes; Nv 14 · Eloquência Universal","Lâmina Maldita":"Nv 1 · Maldição da Lâmina e Guerreiro Amaldiçoado; Nv 6 · Espectro Amaldiçoado; Nv 10 · Armadura Maldita; Nv 14 · Mestre da Maldição","Imortal":"Nv 1 · Entre os Mortos; Nv 6 · Desafiar a Morte; Nv 10 · Natureza Imortal; Nv 14 · Vida Indestrutível","Gênio":"Nv 1 · Vaso do Gênio e Magias do Gênio; Nv 6 · Dádiva Elemental; Nv 10 · Vaso Santuário; Nv 14 · Desejo Limitado","Insondável":"Nv 1 · Tentáculo das Profundezas; Nv 6 · Presente do Mar; Nv 10 · Armadura Gélida; Nv 14 · Agarrar o Abismo","Morto-vivo":"Nv 1 · Forma de Horror; Nv 6 · Toque do Túmulo; Nv 10 · Casca Necrótica; Nv 14 · Projeção Espiritual","Conhecimento":"Nv 1 · Bênçãos do Conhecimento; Nv 2 · Canalizar Divindade: Conhecimento das Eras; Nv 6 · Ler Pensamentos; Nv 8 · Conjuração Potente; Nv 17 · Visões do Passado","Natureza":"Nv 1 · Acólito da Natureza; Nv 2 · Encantar Animais e Plantas; Nv 6 · Amortecer Elementos; Nv 8 · Golpe Divino; Nv 17 · Mestre da Natureza","Tempestade":"Nv 1 · Ira da Tempestade e proficiências; Nv 2 · Ira Destruidora; Nv 6 · Golpe do Relâmpago; Nv 8 · Golpe Divino; Nv 17 · Filho da Tempestade","Forja":"Nv 1 · Bênção da Forja; Nv 2 · Bênção do Artífice; Nv 6 · Alma da Forja; Nv 8 · Golpe Divino; Nv 17 · Santo da Forja e do Fogo","Túmulo":"Nv 1 · Círculo da Mortalidade e Olhos do Túmulo; Nv 2 · Caminho para a Sepultura; Nv 6 · Sentinela no Limiar da Morte; Nv 8 · Golpe Potente; Nv 17 · Guardião das Almas","Ordem":"Nv 1 · Voz da Autoridade e Treinamento; Nv 2 · Exortação à Ordem; Nv 6 · Encarnação da Lei; Nv 8 · Golpe Divino; Nv 17 · Ira da Ordem","Paz":"Nv 1 · Implemento de Paz; Nv 2 · Vínculo Equilibrado; Nv 6 · Vínculo Protetor; Nv 8 · Conjuração Potente; Nv 17 · Vínculo Expandido","Crepúsculo":"Nv 1 · Olhos da Noite e Vigilância; Nv 2 · Santuário Crepuscular; Nv 6 · Passos da Noite; Nv 8 · Golpe Divino; Nv 17 · Manto Crepuscular","Sonhos":"Nv 2 · Bálsamo da Corte de Verão; Nv 6 · Lar de Luar e Sombras; Nv 10 · Trilhas Ocultas; Nv 14 · Andarilho dos Sonhos","Pastor":"Nv 2 · Fala dos Bosques e Espírito Totêmico; Nv 6 · Invocador Poderoso; Nv 10 · Espírito Guardião; Nv 14 · Convocação Fiel","Esporos":"Nv 2 · Halo de Esporos e Simbiose; Nv 6 · Infestação Fúngica; Nv 10 · Esporos Dispersos; Nv 14 · Corpo Fúngico","Fogo Selvagem":"Nv 2 · Espírito de Fogo Selvagem; Nv 6 · Vínculo Aprimorado; Nv 10 · Chamas Cauterizantes; Nv 14 · Renascimento Flamejante","Alma Divina":"Nv 1 · Magia Divina e Favorecido dos Deuses; Nv 6 · Cura Capacitada; Nv 14 · Asas Angelicais; Nv 18 · Recuperação Sobrenatural","Magia das Sombras":"Nv 1 · Olhos do Escuro e Força do Túmulo; Nv 6 · Cão do Mau Presságio; Nv 14 · Caminhada nas Sombras; Nv 18 · Forma Umbral","Feitiçaria da Tempestade":"Nv 1 · Magia Tempestuosa e Língua da Tempestade; Nv 6 · Coração da Tempestade e Guia da Tempestade; Nv 14 · Fúria da Tempestade; Nv 18 · Alma do Vento","Mente Aberrante":"Nv 1 · Fala Telepática e Magias Psiônicas; Nv 6 · Feitiçaria Psiônica e Defesas Psíquicas; Nv 14 · Revelação em Carne; Nv 18 · Implosão Deformante","Alma Mecânica":"Nv 1 · Magias Mecânicas e Restaurar Equilíbrio; Nv 6 · Bastião da Lei; Nv 14 · Transe da Ordem; Nv 18 · Cavalgada Mecânica","5|Magia Selvagem":"Nv 1 · Surto de Magia Selvagem e Marés do Caos; Nv 6 · Dobrar a Sorte; Nv 14 · Caos Controlado; Nv 18 · Bombardeio de Magia","Arqueiro Arcano":"Nv 3 · Conhecimento do Arqueiro Arcano e Tiro Arcano; Nv 7 · Flecha Mágica e Tiro Curvo; Nv 15 · Tiro Sempre Pronto; Nv 18 · Tiros Aprimorados","Cavaleiro":"Nv 3 · Nascido para a Sela, Marca Única e proficiência extra; Nv 7 · Manobrista Cuidadoso; Nv 10 · Manter a Linha; Nv 15 · Carga Feroz; Nv 18 · Defensor Vigilante","Samurai":"Nv 3 · Proficiência extra e Espírito Combatente; Nv 7 · Mestre Elegante; Nv 10 · Tolerância; Nv 15 · Ataque Rápido; Nv 18 · Força para Lutar","Cavaleiro Rúnico":"Nv 3 · Entalhador de Runas e Poder do Gigante; Nv 7 · Escudo de Runas; Nv 10 · Grande Estatura; Nv 15 · Maestria Rúnica; Nv 18 · Colosso Rúnico","Cavaleiro Eco":"Nv 3 · Manifestar Eco; Nv 7 · Liberar Encarnação; Nv 10 · Avatar do Eco; Nv 15 · Mártir das Sombras e Recuperar Potencial; Nv 18 · Legião de Um","Mestre":"Nv 3 · Mestre de Intriga e Mestre de Tática; Nv 9 · Manipulador Perspicaz; Nv 13 · Enganador; Nv 17 · Alma do Engano","Espadachim":"Nv 3 · Passos Elegantes e Audácia Maliciosa; Nv 9 · Panache; Nv 13 · Manobra Elegante; Nv 17 · Mestre Duelista","Inquisidor":"Nv 3 · Olho para Detalhes e Percepção Afiada; Nv 9 · Intuição Firme; Nv 13 · Percepção Incomparável; Nv 17 · Olho para Fraqueza","Batedor":"Nv 3 · Escaramuçador e Sobrevivencialista; Nv 9 · Mobilidade Superior; Nv 13 · Emboscador; Nv 17 · Golpe Repentino","Fantasma":"Nv 3 · Sussurros dos Mortos e Dádiva Fantasmagórica; Nv 9 · Fichas dos Falecidos; Nv 13 · Caminhar Fantasma; Nv 17 · Amigo da Morte","Conjurador":"Nv 2 · Conjuração Menor e Transposição Benigna; Nv 6 · Conjuração Focada; Nv 10 · Conjuração Duradoura; Nv 14 · Invocações Robustas","Encantador":"Nv 2 · Olhar Hipnótico; Nv 6 · Charme Instintivo; Nv 10 · Encantamento Dividido; Nv 14 · Alterar Memórias","Necromante":"Nv 2 · Colheita Sombria; Nv 6 · Servos Mortos-Vivos; Nv 10 · Imune à Morte-Viva; Nv 14 · Comandar Mortos-Vivos","Transmutador":"Nv 2 · Alquimista Menor; Nv 6 · Pedra do Transmutador; Nv 10 · Metamorfo; Nv 14 · Mestre Transmutador","Cantor da Lâmina":"Nv 2 · Treinamento em Combate e Canção da Lâmina; Nv 6 · Ataque Extra; Nv 10 · Canção da Vitória; Nv 14 · Canção Prolongada","Ordem dos Escribas":"Nv 2 · Livro Desperto e Escriba Mágico; Nv 6 · Mente Manifestada; Nv 10 · Mestre Escriba; Nv 14 · Um com a Palavra","Mago de Guerra":"Nv 2 · Deflexão Arcana e Astúcia Tática; Nv 6 · Surto de Poder; Nv 10 · Magia Durável; Nv 14 · Manto Defletor","Quatro Elementos":"Nv 3 · Discípulo dos Elementos e disciplinas elementais; Nv 6, 11 e 17 · mais disciplinas, gastando pontos de ki","Longa Morte":"Nv 3 · Toque da Morte; Nv 6 · Hora do Ceifador; Nv 11 · Maestria da Morte; Nv 17 · Toque da Longa Morte","Kensei":"Nv 3 · Caminho do Kensei; Nv 6 · Uma com a Lâmina; Nv 11 · Golpe Afiado; Nv 17 · Golpe Impecável","Mestre Bêbado":"Nv 3 · Treinamento Bêbado e Técnica Bêbada; Nv 6 · Balanço Embriagado; Nv 11 · Sorte do Bêbado; Nv 17 · Frenesi Intoxicado","Sol Radiante":"Nv 3 · Arqueiro Radiante; Nv 6 · Golpe de Arco Ardente; Nv 11 · Explosão Radiante; Nv 17 · Escudo de Sol","Alma Astral":"Nv 3 · Braços do Astral; Nv 6 · Visão Astral; Nv 11 · Corpo Astral; Nv 17 · Consciência Astral","Coroa":"Nv 3 · Campeão da Lei; Nv 7 · Lealdade Divina; Nv 15 · Espírito Inabalável; Nv 20 · Campeão Exaltado","Conquista":"Nv 3 · Presença Conquistadora e Golpe Guiado; Nv 7 · Aura de Conquista; Nv 15 · Repreensão Desdenhosa; Nv 20 · Conquistador Invencível","Redenção":"Nv 3 · Emissário da Paz e Repreender o Violento; Nv 7 · Aura do Guardião; Nv 15 · Espírito Protetor; Nv 20 · Emissário da Redenção","Vigilantes":"Nv 3 · Vontade do Vigilante e Banir o Extraplanar; Nv 7 · Aura da Sentinela; Nv 15 · Repreensão Vigilante; Nv 20 · Baluarte Mortal","Traidor Juramentado":"Nv 3 · Controlar Mortos-Vivos e Aspecto Terrível; Nv 7 · Aura de Ódio; Nv 15 · Resistência Sobrenatural; Nv 20 · Senhor do Pavor","Andarilho do Horizonte":"Nv 3 · Detectar Portal e Guerreiro Planar; Nv 7 · Passo Etéreo; Nv 11 · Golpe Distante; Nv 15 · Defesa Espectral","Matador de Monstros":"Nv 3 · Sentidos do Caçador e Conhecimento do Matador; Nv 7 · Defesa Sobrenatural; Nv 11 · Nêmesis do Conjurador; Nv 15 · Sorte do Matador","Guardião do Enxame":"Nv 3 · Magia de Enxame e Enxame Reunido; Nv 7 · Maré Contorcida; Nv 11 · Enxame Poderoso; Nv 15 · Dispersar Enxame","Guardião de Dracos":"Nv 3 · Companheiro Draconiano; Nv 7 · Vínculo de Presa e Escama; Nv 11 · Sopro do Draco; Nv 15 · Vínculo Perfeito",'Coração Selvagem':'Nv 3 · Falar com Animais e Fúria dos Selvagens: Fúria com forma de Urso, Águia ou Lobo; Nv 6 · Aspecto dos Selvagens: Coruja, Pantera ou Salmão; Nv 10 · Falar com a Natureza: Communion with Nature; Nv 14 · Poder dos Selvagens: Falcão, Leão ou Carneiro','Árvore do Mundo':'Nv 3 · Vitalidade da Árvore: PV temporários ao entrar na Fúria; Nv 6 · Galhos da Árvore: puxa criatura até você; Nv 10 · Raízes Esmagadoras: mais alcance e derruba ou empurra; Nv 14 · Viagem pela Árvore: teletransporte','Fanático':'Nv 3 · Fúria Divina e Presença Zelosa: dano radiante ou necrótico extra e aliados com vantagem; Nv 6 · Foco Fanático: repete uma salvaguarda; Nv 10 · Zelo Inabalável; Nv 14 · Ira dos Deuses: voo e resistências, com volta da morte','Dança':'Nv 3 · Passos Deslumbrantes: CA 10 + AGI + CAR e Golpes Ágeis; Nv 6 · Movimento Inspirador e Passos em Dupla; Nv 14 · Esquiva Líder','Glamour':'Nv 3 · Manto de Inspiração e Performance Encantadora; Nv 6 · Manto de Majestade: Command grátis; Nv 14 · Majestade Inabalável','Valor':'Nv 3 · Inspiração de Combate e proficiência em armas marciais, armadura média e escudos; Nv 6 · Ataque Extra; Nv 14 · Magia de Batalha','Arquifada':'Nv 3 · Passos Feéricos; Nv 6 · Fuga Nebulosa; Nv 10 · Defesas Sedutoras; Nv 14 · Magias Desconcertantes','Celestial':'Nv 3 · Luz Curativa; Nv 6 · Alma Radiante; Nv 10 · Resiliência Celestial; Nv 14 · Vingança Calcinante','Grande Antigo':'Nv 3 · Magias Psíquicas e Mente Desperta; Nv 6 · Proteção Entrópica; Nv 10 · Escudo Mental; Nv 14 · Criar Servo','Luz':'Nv 3 · Chama Protetora e Radiância do Amanhecer; Nv 6 · Chama Protetora Aprimorada; Nv 17 · Coroa de Luz','Trapaça':'Nv 3 · Bênção do Trapaceiro e Invocar Duplicata; Nv 6 · Transposição; Nv 17 · Duplicidade Aprimorada','Guerra':'Nv 3 · Sacerdote da Guerra e Guia do Deus da Guerra; Nv 6 · Bênção do Deus da Guerra; Nv 17 · Avatar da Guerra','Lua':'Nv 3 · Formas do Círculo: Forma Selvagem mais forte, CA 13 + SAB; Nv 6 · Formas Aprimoradas; Nv 10 · Passo Lunar; Nv 14 · Forma Lunar','Mar':'Nv 3 · Fúria dos Mares; Nv 6 · Afinidade Aquática; Nv 10 · Retaliação de Tempestade; Nv 14 · Dádiva Oceânica','Estrelas':'Nv 3 · Mapa Estelar e Forma Estrelada; Nv 6 · Presságio Cósmico; Nv 10 · Constelações Encantadas; Nv 14 · Pleno de Estrelas','Aberrante':'Nv 3 · Telepatia e Magias Psiônicas; Nv 6 · Revelação em Carne; Nv 14 · Implosão Aberrante','Mecânica':'Nv 3 · Restaurar Equilíbrio e Magias Mecânicas; Nv 6 · Baluarte da Lei; Nv 14 · Transe da Ordem; Nv 18 · Cavalgada Mecânica','Mestre da Batalha':'Nv 3 · Superioridade em Combate: dados de superioridade e manobras, Estudar Adversários; Nv 7 · Conheça seu Inimigo; Nv 10 · Superioridade Aprimorada; Nv 15 · Implacável; Nv 18 · Superioridade Suprema','Cavaleiro Místico':'Nv 3 · Conjuração de Mago e Vínculo de Arma; Nv 7 · Guerra Mágica; Nv 10 · Golpe Místico; Nv 15 · Carga Arcana; Nv 18 · Guerra Mágica Aprimorada','Combatente Psíquico':'Nv 3 · Poder Psiônico: dados psiônicos; Nv 7 · Adepto Telecinético; Nv 10 · Baluarte Mental; Nv 15 · Baluarte de Força; Nv 18 · Mestre Psiônico','Assassino':'Nv 3 · Assassinar e Ferramentas de Assassino; Nv 9 · Especialista em Infiltração; Nv 13 · Armas Envenenadas; Nv 17 · Golpe Mortal','Trapaceiro Arcano':'Nv 3 · Conjuração de Mago e Mão Mágica Trapaceira; Nv 9 · Emboscada Mágica; Nv 13 · Trapaceiro Versátil; Nv 17 · Ladrão de Magias','Lâmina da Alma':'Nv 3 · Poder Psiônico e Lâminas Psíquicas; Nv 9 · Golpes Teleguiados e Teletransporte Psíquico; Nv 13 · Véu Psíquico; Nv 17 · Rasgar Mente','Abjurador':'Nv 3 · Abjuração Estudada e Proteção Arcana; Nv 6 · Proteção Projetada; Nv 10 · Quebra-Magias; Nv 14 · Resistência a Magia','Adivinhador':'Nv 3 · Divinação Estudada e Prodígio: dois d20 guardados; Nv 6 · Especialista em Adivinhação; Nv 10 · Terceiro Olho; Nv 14 · Prodígio Maior','Ilusionista':'Nv 3 · Ilusão Estudada e Truque Aprimorado; Nv 6 · Criaturas Fantasmagóricas; Nv 10 · Eu Ilusório; Nv 14 · Realidade Ilusória','Misericórdia':'Nv 3 · Implementos de Misericórdia, Mão da Cura e Mão do Dano; Nv 6 · Toque Físico; Nv 11 · Mão da Misericórdia Máxima; Nv 17 · Chuva de Misericórdia','Elementos':'Nv 3 · Sintonia Elemental; Nv 6 · Explosão Elemental; Nv 11 · Passo dos Elementos; Nv 17 · Epítome Elemental','Sombra':'Nv 3 · Artes das Sombras; Nv 6 · Passo das Sombras; Nv 11 · Manto das Sombras; Nv 17 · Golpe Oportunista','Glória':'Nv 3 · Atleta Inigualável e Discurso Inspirador; Nv 7 · Aura de Vivacidade; Nv 15 · Defesa Gloriosa; Nv 20 · Lenda Viva','Anciões':'Nv 3 · Ira da Natureza; Nv 7 · Aura de Proteção; Nv 15 · Sentinela Imortal; Nv 20 · Campeão Ancestral','Vingança':'Nv 3 · Voto de Inimizade; Nv 7 · Vingador Implacável; Nv 15 · Alma da Vingança; Nv 20 · Anjo Vingador','Mestre das Feras':'Nv 3 · Companheiro Primal; Nv 7 · Treino Excepcional; Nv 11 · Fúria Bestial; Nv 15 · Compartilhar Magias','Andarilho Feérico':'Nv 3 · Golpes Terríveis e Glamour de Outro Mundo; Nv 7 · Reviravolta Sedutora; Nv 11 · Reforços Feéricos; Nv 15 · Andarilho Nebuloso','Caçador das Sombras':'Nv 3 · Magias do Caçador das Sombras e Emboscador; Nv 7 · Mente de Ferro; Nv 11 · Rajada do Caçador; Nv 15 · Esquiva das Sombras'};
+const subDe=i=>{for(const l of BASE.classe[i].linhas){const m=/\((.+)\)/.exec(l.split('|')[2]||'');if(m)return m[1]}};
+function det(i){
+  const d=BASE.classe[i];let h='<h4>'+d.nomes[0]+'</h4>',F=[],sub='';
+  for(const l of d.linhas){const c=l.split('|');
+    if(c.length<4){const k=l.indexOf(':');if(aba==='C')h+='<p><b>'+l.slice(0,k)+':</b>'+l.slice(k+1)+'</p>';continue}
+    const m=/\((.+)\)/.exec(c[2]);if(m)sub=m[1];
+    if(!!m===(aba==='S'))F.push([+c[0],c[2],c[1],c[3]]);
+  }
+  if(aba==='C')h+='<p><b>O que o atributo faz:</b> '+ATR[i]+'</p>';
+  else h+='<p><b>Subclasse (SRD):</b> '+sub+'</p><p><b>Escolha:</b> nível 3</p><p><b>Especialização:</b> '+SUB[i]+'</p>';
+  F.sort((a,b)=>a[0]-b[0]);
+  return h+F.map(x=>'<p><b>Nv '+x[0]+' · '+x[1]+':</b> '+x[3]+' <i>('+(x[2]==='A'?'ativa':'passiva')+')</i></p>').join('');
+}
+function render(){
+  $('aC').setAttribute('aria-pressed',aba==='C');$('aS').setAttribute('aria-pressed',aba==='S');
+  $('cTit').textContent=aba==='C'?'Classes':'Subclasses';
+  const lista=sel===null||(aba==='S'&&sub===null);lst.hidden=!lista;volta.hidden=sel===null;
+  corpo.innerHTML=lista?(sel===null?'':'<h4>'+BASE.classe[sel].nomes[0]+'</h4>'):(aba==='S'&&sub!==subDe(sel)?'<h4>'+sub+'</h4>'+((SUBD[sel+'|'+sub]||SUBD[sub])?(SUBD[sel+'|'+sub]||SUBD[sub]).split(';').map(x=>'<p>'+x.trim()+'</p>').join('')+'<p><i>Resumo dos recursos; consulte o livro para o texto completo.</i></p>':'<p>Subclasse de '+BASE.classe[sel].nomes[0]+'. Detalhes ainda não incluídos.</p>'):det(sel));
+  if(lista)lst.replaceChildren(...(sel===null?BASE.classe.map((d,i)=>{const b=document.createElement('button');b.textContent=d.nomes[0];b.onclick=()=>{sel=i;render();dlg.scrollTop=0};return b}):[...SUBS[sel].map(n=>[n,SUBS14[sel].includes(n)?'2014 e 2024':'2024']),...SUBS14[sel].filter(n=>!SUBS[sel].includes(n)).map(n=>[n,'2014'])].map(([n,e])=>{const b=document.createElement('button');b.textContent=n+' ('+e+')';b.onclick=()=>{sub=n;render();dlg.scrollTop=0};return b})));
+}
+$('aC').onclick=()=>{aba='C';sub=null;render()};$('aS').onclick=()=>{aba='S';sub=null;render()};
+volta.onclick=()=>{if(aba==='S'&&sub!==null)sub=null;else sel=null;render()};
+$('btnClasses').onclick=()=>{sel=null;sub=null;aba='C';render();dlg.showModal()};
+fecharFora(dlg);
+})();
+</script>
+</body></html>
